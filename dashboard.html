@@ -27,30 +27,34 @@
 @media(max-width:1050px){.apps{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:700px){.launcher{padding:16px 13px 30px}.welcome{padding:22px;align-items:flex-start;flex-direction:column}.welcome-mark{white-space:normal}.apps{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.app{min-height:139px;padding:13px 8px}.app-icon{width:59px;height:59px;font-size:27px}.user .user-info{display:none}}
 </style>
 <style id="welcome-mascot-styles">
-/* Friendly welcome-star mascot */
-#welcomeMascot{position:fixed;z-index:1200;left:0;bottom:19vh;width:156px;touch-action:none;user-select:none;cursor:grab;transform:translateX(-190px);filter:drop-shadow(0 12px 16px #132b3b35)}
+/* Refined human runner welcome character with subtle side lighting */
+#welcomeMascot{position:fixed;z-index:1200;left:0;bottom:15vh;width:190px;touch-action:none;user-select:none;cursor:grab;transform:translateX(-230px);filter:drop-shadow(0 12px 18px #10283d30)}
 #welcomeMascot.is-running{animation:mascotArrival 2.65s cubic-bezier(.2,.72,.25,1) forwards}
-#welcomeMascot.is-docked{left:auto;right:22px;bottom:20px;width:88px;transform:none;animation:none;transition:left .18s ease,bottom .18s ease,right .18s ease,width .2s ease}
+#welcomeMascot.is-docked{left:auto;right:22px;bottom:20px;width:112px;transform:none;animation:none;transition:left .18s ease,bottom .18s ease,right .18s ease,width .2s ease}
 #welcomeMascot.dragging{cursor:grabbing;transition:none!important}
 #welcomeMascot svg{display:block;width:100%;height:auto;overflow:visible}
-#welcomeMascot .star-core{transform-origin:100px 100px;animation:starBounce .48s ease-in-out infinite alternate}
-#welcomeMascot .star-wave{transform-origin:43px 75px;animation:starWave .42s ease-in-out infinite alternate}
-#welcomeMascot .star-leg-a{transform-origin:90px 157px;animation:starRunA .32s ease-in-out infinite alternate}
-#welcomeMascot .star-leg-b{transform-origin:126px 155px;animation:starRunB .32s ease-in-out infinite alternate}
-#welcomeMascot .welcome-bubble{position:absolute;left:112px;top:-24px;min-width:230px;padding:13px 16px;background:#fff;color:#17334a;border:1px solid #e6c66d;border-radius:17px 17px 17px 4px;box-shadow:0 12px 32px #10283d24;font-size:14px;line-height:1.45;opacity:0;transform:translateY(8px) scale(.96);pointer-events:none;transition:opacity .2s,transform .2s}
+#welcomeMascot .runner-body{transform-origin:111px 137px;animation:runnerBob .34s ease-in-out infinite alternate}
+#welcomeMascot .runner-arm-a{transform-origin:88px 112px;animation:runnerArmA .34s ease-in-out infinite alternate}
+#welcomeMascot .runner-arm-b{transform-origin:133px 112px;animation:runnerArmB .34s ease-in-out infinite alternate}
+#welcomeMascot .runner-leg-a{transform-origin:103px 169px;animation:runnerLegA .34s ease-in-out infinite alternate}
+#welcomeMascot .runner-leg-b{transform-origin:119px 169px;animation:runnerLegB .34s ease-in-out infinite alternate}
+#welcomeMascot .light-streak{animation:lightPulse 1.8s ease-in-out infinite alternate}
+#welcomeMascot .welcome-bubble{position:absolute;left:138px;top:-18px;min-width:230px;padding:13px 16px;background:#fff;color:#17334a;border:1px solid #d7e2ec;border-radius:17px 17px 17px 4px;box-shadow:0 12px 32px #10283d24;font-size:14px;line-height:1.45;opacity:0;transform:translateY(8px) scale(.96);pointer-events:none;transition:opacity .2s,transform .2s}
 #welcomeMascot .welcome-bubble strong{display:block;font-size:16px;color:#17334a;margin-bottom:2px}
 #welcomeMascot .welcome-bubble span{color:#718096;font-size:12px}
 #welcomeMascot.bubble-visible .welcome-bubble{opacity:1;transform:translateY(0) scale(1)}
-#welcomeMascot.is-docked .welcome-bubble{left:auto;right:78px;top:auto;bottom:8px;min-width:205px;border-radius:17px 17px 4px 17px}
+#welcomeMascot.is-docked .welcome-bubble{left:auto;right:100px;top:auto;bottom:8px;min-width:205px;border-radius:17px 17px 4px 17px}
 #welcomeMascot .mascot-close,#welcomeMascot .mascot-voice{position:absolute;top:-5px;width:25px;height:25px;padding:0;border-radius:50%;background:#17334a;color:#fff;font-size:14px;line-height:25px;box-shadow:0 3px 9px #0002}#welcomeMascot .mascot-close{right:-4px;font-size:17px}#welcomeMascot .mascot-voice{right:25px}
 #welcomeMascot .mascot-hint{position:absolute;right:-4px;bottom:-3px;width:24px;height:24px;border:2px solid white;border-radius:50%;background:#17334a;color:white;display:grid;place-items:center;font-size:12px}
-@keyframes mascotArrival{0%{transform:translateX(-190px) rotate(-8deg)}10%{transform:translateX(4vw) rotate(7deg)}27%{transform:translateX(calc(50vw - 78px)) rotate(-5deg)}37%,63%{transform:translateX(calc(50vw - 78px)) rotate(0)}78%{transform:translateX(calc(78vw - 78px)) rotate(8deg)}100%{transform:translateX(calc(100vw - 180px)) translateY(16vh) rotate(0)}}
-@keyframes starBounce{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-5px) rotate(2deg)}}
-@keyframes starWave{from{transform:rotate(-12deg)}to{transform:rotate(18deg)}}
-@keyframes starRunA{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
-@keyframes starRunB{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}
-@media(max-width:600px){#welcomeMascot{width:128px;bottom:22vh}#welcomeMascot.is-docked{width:72px;right:14px;bottom:16px}#welcomeMascot .welcome-bubble{left:86px;min-width:190px}#welcomeMascot.is-docked .welcome-bubble{right:64px;min-width:185px}}
-@media(prefers-reduced-motion:reduce){#welcomeMascot.is-running{animation-duration:.01ms}#welcomeMascot .star-core,#welcomeMascot .star-wave,#welcomeMascot .star-leg-a,#welcomeMascot .star-leg-b{animation:none}}
+@keyframes mascotArrival{0%{transform:translateX(-230px)}10%{transform:translateX(3vw)}27%{transform:translateX(calc(50vw - 95px))}37%,63%{transform:translateX(calc(50vw - 95px))}78%{transform:translateX(calc(78vw - 95px))}100%{transform:translateX(calc(100vw - 215px)) translateY(13vh)}}
+@keyframes runnerBob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-5px) rotate(2deg)}}
+@keyframes runnerArmA{from{transform:rotate(25deg)}to{transform:rotate(-28deg)}}
+@keyframes runnerArmB{from{transform:rotate(-28deg)}to{transform:rotate(25deg)}}
+@keyframes runnerLegA{from{transform:rotate(-32deg)}to{transform:rotate(35deg)}}
+@keyframes runnerLegB{from{transform:rotate(35deg)}to{transform:rotate(-32deg)}}
+@keyframes lightPulse{from{opacity:.38;transform:translateX(0)}to{opacity:.9;transform:translateX(5px)}}
+@media(max-width:600px){#welcomeMascot{width:150px;bottom:20vh}#welcomeMascot.is-docked{width:88px;right:14px;bottom:16px}#welcomeMascot .welcome-bubble{left:110px;min-width:190px}#welcomeMascot.is-docked .welcome-bubble{right:78px;min-width:185px}}
+@media(prefers-reduced-motion:reduce){#welcomeMascot.is-running{animation-duration:.01ms}#welcomeMascot .runner-body,#welcomeMascot .runner-arm-a,#welcomeMascot .runner-arm-b,#welcomeMascot .runner-leg-a,#welcomeMascot .runner-leg-b,#welcomeMascot .light-streak{animation:none}}
 </style>
 </head>
 <body>
@@ -104,23 +108,56 @@
 <div id="welcomeMascot" aria-label="Welcome mascot" title="Drag me anywhere">
  <div class="welcome-bubble" id="mascotBubble"><strong>Hello! Welcome Back 👋</strong><span>Wishing you a productive day at The Legal Choice.</span></div>
  <button class="mascot-voice" id="mascotVoice" type="button" aria-label="Play welcome voice" title="Play voice">🔊</button><button class="mascot-close" id="mascotClose" type="button" aria-label="Hide welcome mascot">×</button>
- <svg viewBox="0 0 200 210" role="img" aria-label="Happy golden star mascot waving">
+ <svg viewBox="0 0 230 240" role="img" aria-label="Professional friendly human character running with soft blue and gold side lights">
   <defs>
-   <linearGradient id="starGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff17b"/><stop offset=".48" stop-color="#ffc928"/><stop offset="1" stop-color="#f28b13"/></linearGradient>
-   <linearGradient id="shoeBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#58b9ff"/><stop offset="1" stop-color="#1452a5"/></linearGradient>
-   <linearGradient id="glove" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dce6f0"/></linearGradient>
+   <linearGradient id="runnerNavy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#315b7b"/><stop offset="1" stop-color="#10283d"/></linearGradient>
+   <linearGradient id="runnerGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe5a0"/><stop offset="1" stop-color="#c99438"/></linearGradient>
+   <linearGradient id="runnerSkin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4c9a5"/><stop offset="1" stop-color="#d99b70"/></linearGradient>
+   <linearGradient id="runnerBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8fd4f4"/><stop offset="1" stop-color="#367fa9"/></linearGradient>
+   <radialGradient id="runnerGlow"><stop stop-color="#d7efff" stop-opacity=".9"/><stop offset="1" stop-color="#d7efff" stop-opacity="0"/></radialGradient>
   </defs>
-  <g class="star-leg-a"><path d="M79 145 Q68 169 57 180" fill="none" stroke="#f5a914" stroke-width="13" stroke-linecap="round"/><path d="M34 179 Q52 169 69 181 Q77 190 66 199 L30 201 Q13 196 23 185Z" fill="url(#shoeBlue)" stroke="#174c8d" stroke-width="3"/><path d="M25 193h39" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
-  <g class="star-leg-b"><path d="M124 145 Q136 168 149 180" fill="none" stroke="#f5a914" stroke-width="13" stroke-linecap="round"/><path d="M137 180 Q157 169 175 181 Q185 191 173 200 L139 202 Q122 197 129 185Z" fill="url(#shoeBlue)" stroke="#174c8d" stroke-width="3"/><path d="M134 193h42" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
-  <g class="star-wave"><path d="M50 88 Q28 76 20 55" fill="none" stroke="#f5a914" stroke-width="13" stroke-linecap="round"/><path d="M12 58 Q-1 49 6 35 Q11 25 20 34 Q20 18 33 20 Q44 22 39 37 Q55 28 60 41 Q64 54 48 61Z" fill="url(#glove)" stroke="#c9d5e1" stroke-width="2"/></g>
-  <path d="M148 105 Q168 115 176 130" fill="none" stroke="#f5a914" stroke-width="13" stroke-linecap="round"/><path d="M163 126 Q177 116 188 128 Q197 141 183 151 Q171 160 159 148 Q149 137 163 126Z" fill="url(#glove)" stroke="#c9d5e1" stroke-width="2"/>
-  <g class="star-core">
-   <path d="M100 9 L122 57 L174 63 L136 99 L146 153 L100 128 L54 153 L64 99 L26 63 L78 57Z" fill="url(#starGold)" stroke="#e58b0b" stroke-width="4" stroke-linejoin="round"/>
-   <path d="M69 76 Q80 63 91 77" fill="none" stroke="#713d16" stroke-width="5" stroke-linecap="round"/><path d="M111 77 Q124 63 135 77" fill="none" stroke="#713d16" stroke-width="5" stroke-linecap="round"/>
-   <ellipse cx="79" cy="91" rx="10" ry="14" fill="#fff"/><ellipse cx="122" cy="91" rx="10" ry="14" fill="#fff"/><ellipse cx="81" cy="94" rx="5" ry="8" fill="#30221a"/><ellipse cx="120" cy="94" rx="5" ry="8" fill="#30221a"/><circle cx="83" cy="90" r="2.5" fill="#fff"/><circle cx="122" cy="90" r="2.5" fill="#fff"/>
-   <path d="M77 109 Q100 138 126 108 Q123 141 101 141 Q82 139 77 109Z" fill="#71301d"/><path d="M87 119 Q101 128 116 118 Q110 134 99 132 Q91 131 87 119Z" fill="#ff6e77"/>
-   <ellipse cx="57" cy="111" rx="8" ry="4" fill="#f28b6b" opacity=".7"/><ellipse cx="143" cy="111" rx="8" ry="4" fill="#f28b6b" opacity=".7"/>
+  <ellipse cx="112" cy="218" rx="78" ry="12" fill="#17334a" opacity=".12"/>
+  <ellipse cx="113" cy="119" rx="100" ry="105" fill="url(#runnerGlow)" opacity=".6"/>
+  <g class="light-streak" fill="none" stroke-linecap="round">
+   <path d="M7 91h43M1 107h34M12 124h30" stroke="#77c7ed" stroke-width="3" opacity=".8"/>
+   <path d="M180 77h35M190 94h28M184 111h34" stroke="#d5ad5c" stroke-width="3" opacity=".8"/>
+   <path d="M20 147h28M187 139h25" stroke="#77c7ed" stroke-width="2" opacity=".6"/>
   </g>
+  <g class="runner-leg-a">
+   <path d="M101 166 Q86 185 67 197" fill="none" stroke="#263e56" stroke-width="17" stroke-linecap="round"/>
+   <path d="M67 195 Q49 197 42 211 Q40 218 52 220 L84 216 Q96 210 85 201Z" fill="#17334a"/>
+   <path d="M48 212h34" stroke="#d7e7f1" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g class="runner-leg-b">
+   <path d="M124 166 Q143 180 155 194" fill="none" stroke="#263e56" stroke-width="17" stroke-linecap="round"/>
+   <path d="M153 190 Q169 184 183 194 Q191 201 183 208 L157 216 Q143 216 144 204Z" fill="#17334a"/>
+   <path d="M151 205l29-8" stroke="#d7e7f1" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g class="runner-arm-a">
+   <path d="M88 111 Q68 122 57 105" fill="none" stroke="#24445f" stroke-width="15" stroke-linecap="round"/>
+   <path d="M57 105 Q47 93 54 83" fill="none" stroke="url(#runnerSkin)" stroke-width="12" stroke-linecap="round"/>
+   <circle cx="54" cy="81" r="7" fill="url(#runnerSkin)"/>
+  </g>
+  <g class="runner-arm-b">
+   <path d="M137 111 Q157 120 166 103" fill="none" stroke="#24445f" stroke-width="15" stroke-linecap="round"/>
+   <path d="M166 103 Q177 91 170 81" fill="none" stroke="url(#runnerSkin)" stroke-width="12" stroke-linecap="round"/>
+   <circle cx="170" cy="79" r="7" fill="url(#runnerSkin)"/>
+  </g>
+  <g class="runner-body">
+   <path d="M87 105 Q111 91 137 105 L145 166 Q115 180 83 164Z" fill="url(#runnerNavy)" stroke="#10283d" stroke-width="2"/>
+   <path d="M108 105l7 0 9 58-15 7-10-7Z" fill="#f6f8fb"/>
+   <path d="M110 112l7 0 5 28-9 8-8-8Z" fill="url(#runnerGold)"/>
+   <path d="M89 110l15 14-12 16-12-18M135 110l-14 14 13 16 11-18" fill="#315b7b" opacity=".9"/>
+   <path d="M92 164h47" stroke="#d3a34f" stroke-width="3" stroke-linecap="round"/>
+   <path d="M98 83 Q111 75 126 83 L132 105 Q112 119 91 105Z" fill="url(#runnerSkin)"/>
+   <ellipse cx="111" cy="58" rx="27" ry="31" fill="url(#runnerSkin)" stroke="#bd8059" stroke-width="1.5"/>
+   <path d="M85 56 Q83 27 111 25 Q139 26 139 56 Q128 43 115 43 Q100 47 85 56Z" fill="#263747"/>
+   <path d="M88 49 Q96 29 119 32" fill="none" stroke="#526779" stroke-width="5" stroke-linecap="round"/>
+   <circle cx="101" cy="60" r="2.4" fill="#263747"/><circle cx="122" cy="60" r="2.4" fill="#263747"/>
+   <path d="M105 74 Q113 81 121 73" fill="none" stroke="#8c4d3b" stroke-width="2.4" stroke-linecap="round"/>
+   <path d="M95 69q5 3 9 0M119 69q5 3 9 0" fill="none" stroke="#d58d70" stroke-width="2" opacity=".7"/>
+  </g>
+  <path d="M30 56l-8-8M195 53l8-8M30 166l-9 6M198 163l10 6" stroke="#d6b56f" stroke-width="3" stroke-linecap="round" opacity=".8"/>
  </svg>
  <span class="mascot-hint" aria-hidden="true">✦</span>
 </div>
