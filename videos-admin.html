@@ -484,6 +484,7 @@ Logout
 
 <!-- SUPABASE -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js"></script>
 
 <script src="portal.js"></script>
 
@@ -615,6 +616,27 @@ return null;
 
 }
 
+
+function uploadMp4Resumable(file, objectPath, accessToken){
+    return new Promise(function(resolve,reject){
+        if(!window.tus || !window.tus.Upload){ reject(new Error("Resumable upload library did not load. Please refresh and try again.")); return; }
+        const upload = new window.tus.Upload(file, {
+            endpoint: SUPABASE_URL + "/storage/v1/upload/resumable",
+            retryDelays: [0,3000,5000,10000,20000],
+            headers: {authorization:"Bearer " + accessToken, apikey:SUPABASE_ANON_KEY},
+            uploadDataDuringCreation: true,
+            removeFingerprintOnSuccess: true,
+            chunkSize: 6 * 1024 * 1024,
+            metadata: {bucketName:"videos", objectName:objectPath, contentType:"video/mp4", cacheControl:"3600"},
+            onError: function(error){ reject(error); },
+            onSuccess: function(){ resolve(); }
+        });
+        upload.findPreviousUploads().then(function(previous){
+            if(previous.length) upload.resumeFromPreviousUpload(previous[0]);
+            upload.start();
+        }).catch(reject);
+    });
+}
 
 function getThumbnail(youtubeId){
 
@@ -861,8 +883,7 @@ videoForm.addEventListener("submit", async function(event){
         const user = session.user;
         if(videoType === "mp4" && selectedFile){
             uploadedPath = user.id + "/" + crypto.randomUUID() + ".mp4";
-            const uploadResult = await supabaseClient.storage.from("videos").upload(uploadedPath, selectedFile, {contentType:"video/mp4", cacheControl:"3600", upsert:false});
-            if(uploadResult.error) throw uploadResult.error;
+            await uploadMp4Resumable(selectedFile, uploadedPath, session.access_token);
             uploadedUrl = supabaseClient.storage.from("videos").getPublicUrl(uploadedPath).data.publicUrl;
         }
         const payload = {title:title, category:category, description:description, video_type:videoType, youtube_url:videoType === "youtube" ? youtubeUrl : null, youtube_id:videoType === "youtube" ? youtubeId : null, video_url:videoType === "mp4" ? uploadedUrl : null, storage_path:videoType === "mp4" ? uploadedPath : null, updated_at:new Date().toISOString()};
