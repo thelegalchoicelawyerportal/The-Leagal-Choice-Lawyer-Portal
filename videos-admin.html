@@ -187,7 +187,16 @@
     }
 }
 </style>
-</head>
+<style>
+/* App-style standalone page layout */
+.portal{display:block!important;grid-template-columns:none!important;min-height:100vh!important}
+.side{display:none!important}
+.main{margin:0!important;margin-left:0!important;width:100%!important;min-width:0!important;max-width:none!important}
+.app-shell-back{display:flex;align-items:center;gap:12px;padding:13px clamp(16px,3vw,34px);background:#10283d;color:#fff;position:sticky;top:0;z-index:1000;box-shadow:0 3px 12px #10283d20}
+.app-shell-back a{color:#fff;text-decoration:none;font-weight:700;border:1px solid #ffffff55;border-radius:9px;padding:9px 13px;white-space:nowrap}
+.app-shell-back span{font-size:13px;color:#d8e3ed;font-weight:600}
+@media(max-width:600px){.app-shell-back{padding:10px 12px}.app-shell-back span{font-size:12px}}
+</style></head>
 
 <body>
 
@@ -278,6 +287,7 @@ src="assets/profile.jpg">
 
 <!-- MAIN -->
 <main class="main">
+<div class="app-shell-back"><a href="dashboard.html">← Back to Apps</a><span>Videos · The Legal Choice</span></div>
 
 <header class="topbar">
 
