@@ -457,6 +457,18 @@ Open Google Maps
 </div>
 </section>
 
+
+<section class="section alt" id="contact-inquiry"><div class="container"><div class="grid g2">
+<div><div class="kicker">Online Enquiry</div><h2>Request a Legal Consultation</h2><p class="lead">Share a few details about your matter. The office team can review your enquiry and contact you using your preferred method.</p><p class="small">Please do not submit passwords, identity-document numbers, confidential evidence or urgent emergency details through this public form.</p></div>
+<div class="card"><form id="publicInquiryForm" class="form">
+<div class="row"><div><label for="inquiryName">Full name *</label><input id="inquiryName" autocomplete="name" maxlength="120" required></div><div><label for="inquiryPhone">Phone *</label><input id="inquiryPhone" autocomplete="tel" inputmode="tel" maxlength="40" required></div></div>
+<div class="row"><div><label for="inquiryEmail">Email (optional)</label><input id="inquiryEmail" type="email" autocomplete="email" maxlength="160"></div><div><label for="inquiryArea">Practice area</label><select id="inquiryArea"><option value="">Select an area</option><option>Civil Law</option><option>Criminal Law</option><option>Family Law</option><option>Property & Land</option><option>Taxation & FBR</option><option>Contracts</option><option>Corporate & Business</option><option>Shariah Advisory</option><option>Other</option></select></div></div>
+<div><label for="inquiryMethod">Preferred contact method</label><select id="inquiryMethod"><option value="phone">Phone</option><option value="whatsapp">WhatsApp</option><option value="email">Email</option><option value="office">Office visit</option></select></div>
+<div><label for="inquiryMessage">Briefly describe how we can help *</label><textarea id="inquiryMessage" maxlength="4000" minlength="10" required placeholder="Write a short summary of your legal enquiry…"></textarea></div>
+<div style="position:absolute;left:-10000px" aria-hidden="true"><label for="inquiryWebsite">Leave this field empty</label><input id="inquiryWebsite" tabindex="-1" autocomplete="off"></div>
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#cbd5df"><input id="inquiryConsent" type="checkbox" required style="width:auto;margin-top:5px"> I agree that the office may use these details to respond to my enquiry.</label>
+<div id="inquiryStatus" class="small" role="status" aria-live="polite"></div><button id="inquirySubmit" class="btn" type="submit">Send Enquiry</button></form></div>
+</div></div></section>
 </main>
 
 <div class="mobile">
@@ -752,6 +764,20 @@ closeLegalChat();
 }
 
 });
+
+const publicInquiryForm=document.getElementById("publicInquiryForm");
+if(publicInquiryForm){
+ publicInquiryForm.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const status=document.getElementById("inquiryStatus"),button=document.getElementById("inquirySubmit");
+  const values={full_name:document.getElementById("inquiryName").value.trim(),phone:document.getElementById("inquiryPhone").value.trim(),email:document.getElementById("inquiryEmail").value.trim()||null,practice_area:document.getElementById("inquiryArea").value||null,consultation_method:document.getElementById("inquiryMethod").value||"phone",message:document.getElementById("inquiryMessage").value.trim(),source:"contact",status:"new",assigned_to:null};
+  if(document.getElementById("inquiryWebsite").value){status.textContent="Unable to submit this enquiry.";return;}
+  if(values.full_name.length<2||values.phone.length<7||values.message.length<10){status.textContent="Please check your name, phone number and message.";return;}
+  button.disabled=true;button.textContent="Sending…";status.textContent="";
+  try{const {error}=await legalChatSupabase.from("lead_inquiries").insert(values);if(error)throw error;publicInquiryForm.reset();status.textContent="Thank you. Your enquiry has been submitted to the office.";button.textContent="Enquiry Sent";}
+  catch(error){console.error("Public enquiry submission failed:",error);status.textContent="We could not submit your enquiry. Please contact the office by phone or WhatsApp.";button.disabled=false;button.textContent="Send Enquiry";}
+ });
+}
 </script>
 
 </body>
