@@ -42,7 +42,7 @@
 #welcomeMascot .welcome-bubble span{color:#718096;font-size:12px}
 #welcomeMascot.bubble-visible .welcome-bubble{opacity:1;transform:translateY(0) scale(1)}
 #welcomeMascot.is-docked .welcome-bubble{left:auto;right:78px;top:auto;bottom:8px;min-width:205px;border-radius:17px 17px 4px 17px}
-#welcomeMascot .mascot-close{position:absolute;right:-4px;top:-5px;width:25px;height:25px;padding:0;border-radius:50%;background:#17334a;color:#fff;font-size:17px;line-height:25px;box-shadow:0 3px 9px #0002}
+#welcomeMascot .mascot-close,#welcomeMascot .mascot-voice{position:absolute;top:-5px;width:25px;height:25px;padding:0;border-radius:50%;background:#17334a;color:#fff;font-size:14px;line-height:25px;box-shadow:0 3px 9px #0002}#welcomeMascot .mascot-close{right:-4px;font-size:17px}#welcomeMascot .mascot-voice{right:25px}
 #welcomeMascot .mascot-hint{position:absolute;right:-4px;bottom:-3px;width:24px;height:24px;border:2px solid white;border-radius:50%;background:#17334a;color:white;display:grid;place-items:center;font-size:12px}
 @keyframes mascotArrival{0%{transform:translateX(-190px) rotate(-8deg)}10%{transform:translateX(4vw) rotate(7deg)}27%{transform:translateX(calc(50vw - 78px)) rotate(-5deg)}37%,63%{transform:translateX(calc(50vw - 78px)) rotate(0)}78%{transform:translateX(calc(78vw - 78px)) rotate(8deg)}100%{transform:translateX(calc(100vw - 180px)) translateY(16vh) rotate(0)}}
 @keyframes starBounce{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-5px) rotate(2deg)}}
@@ -103,7 +103,7 @@
 
 <div id="welcomeMascot" aria-label="Welcome mascot" title="Drag me anywhere">
  <div class="welcome-bubble" id="mascotBubble"><strong>Hello! Welcome Back 👋</strong><span>Wishing you a productive day at The Legal Choice.</span></div>
- <button class="mascot-close" id="mascotClose" type="button" aria-label="Hide welcome mascot">×</button>
+ <button class="mascot-voice" id="mascotVoice" type="button" aria-label="Play welcome voice" title="Play voice">🔊</button><button class="mascot-close" id="mascotClose" type="button" aria-label="Hide welcome mascot">×</button>
  <svg viewBox="0 0 200 210" role="img" aria-label="Happy golden star mascot waving">
   <defs>
    <linearGradient id="starGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff17b"/><stop offset=".48" stop-color="#ffc928"/><stop offset="1" stop-color="#f28b13"/></linearGradient>
@@ -130,7 +130,23 @@
  if(!mascot)return;
  const bubble=document.getElementById('mascotBubble');
  const close=document.getElementById('mascotClose');
+ const voiceButton=document.getElementById('mascotVoice');
  const key='tlcWelcomeMascotPosition';
+ let voiceUsed=false;
+ function speakWelcome(){
+  if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){
+   bubble.querySelector('span').textContent='Your browser does not support spoken welcome messages.';
+   mascot.classList.add('bubble-visible');return;
+  }
+  window.speechSynthesis.cancel();
+  const speech=new SpeechSynthesisUtterance('Hello! Welcome back!');
+  speech.lang='en-US';speech.rate=0.88;speech.pitch=1.48;speech.volume=1;
+  const voices=window.speechSynthesis.getVoices();
+  const preferred=voices.find(v=>/^en-US/i.test(v.lang)&&/female|samantha|aria|jenny|zira/i.test(v.name))||voices.find(v=>/^en-US/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
+  if(preferred)speech.voice=preferred;
+  window.speechSynthesis.speak(speech);
+ }
+ voiceButton.addEventListener('click',e=>{e.stopPropagation();speakWelcome();});
  let drag=null, hideTimer;
  function dock(){
   mascot.classList.remove('is-running');
@@ -179,6 +195,8 @@
   requestAnimationFrame(()=>mascot.classList.add('is-running'));
   setTimeout(dock,2700);
  }
+ // Try the greeting once on entry; the speaker button remains available if autoplay is blocked.
+ setTimeout(()=>{if(!voiceUsed){voiceUsed=true;speakWelcome();}},850);
  window.addEventListener('resize',()=>{
   if(!mascot.classList.contains('is-docked'))return;
   const r=mascot.getBoundingClientRect();
