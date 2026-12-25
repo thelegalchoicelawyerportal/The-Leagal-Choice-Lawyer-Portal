@@ -52,7 +52,7 @@ body:has(#welcomeMascot.is-running)::before{content:"";position:fixed;inset:0;z-
 @keyframes mascotArrivalMobile{0%{transform:translateX(-190px) scale(.7);opacity:0}8%{opacity:1}20%{transform:translateX(4vw) scale(.85)}40%{transform:translateX(calc(50vw - 75px)) scale(1.72)}48%,70%{transform:translateX(calc(50vw - 75px)) scale(1.72)}84%{transform:translateX(calc(76vw - 75px)) translateY(5vh) scale(.8)}100%{transform:translateX(calc(100vw - 170px)) translateY(13vh) scale(.48);opacity:1}}
 @media(prefers-reduced-motion:reduce){#welcomeMascot.is-running{animation-duration:.01ms}#welcomeMascot .runner-body,#welcomeMascot .runner-arm-a,#welcomeMascot .runner-arm-b,#welcomeMascot .runner-leg-a,#welcomeMascot .runner-leg-b,#welcomeMascot .light-streak{animation:none}}
 
-<style id="mascot-visible-run-cycle">
+/* Refined visible running cycle */
 /* Make the character visibly run instead of appearing to glide across the screen. */
 #welcomeMascot .runner-body,
 #welcomeMascot .runner-arm-a,
@@ -151,7 +151,6 @@ body:has(#welcomeMascot.is-running)::before{content:"";position:fixed;inset:0;z-
 </script>
 
 <div id="welcomeMascot" aria-label="Welcome mascot" title="Drag me anywhere">
- </div>
  <button class="mascot-close" id="mascotClose" type="button" aria-label="Hide welcome mascot">×</button>
  <svg viewBox="0 0 230 240" role="img" aria-label="Professional friendly human character running with soft blue and gold side lights">
   <defs>
@@ -215,6 +214,7 @@ body:has(#welcomeMascot.is-running)::before{content:"";position:fixed;inset:0;z-
  let drag=null, savedPosition=null;
  function dock(){
   mascot.classList.remove('is-running','limbs-running');
+  mascot.classList.add('is-docked');
   if(savedPosition){
    const x=Math.max(0,Math.min(innerWidth-mascot.offsetWidth,savedPosition.x));
    const y=Math.max(0,Math.min(innerHeight-mascot.offsetHeight,savedPosition.y));
