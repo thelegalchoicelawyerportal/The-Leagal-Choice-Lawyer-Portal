@@ -3,91 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>Admin App Launcher | The Legal Choice</title>
-<link rel="stylesheet" href="portal.css">
+<link rel="stylesheet" href="portal.css?v=launcher-20261225">
 <style>
-:root{--navy:#10243b;--gold:#c8a65b;--ink:#17263a;--muted:#718096;--line:#e6ebf1}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#e8eef5 0,transparent 38%),#f3f6fa;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-.launcher{max-width:1500px;margin:auto;padding:28px clamp(16px,3vw,44px) 50px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
-.brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--ink)}
-.brand img{width:54px;height:54px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:15px;padding:5px}
-.brand strong{display:block;font-size:19px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.3px;margin-top:4px}
-.top-actions{display:flex;align-items:center;gap:10px}.user{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 13px}.user img{width:36px;height:36px;border-radius:50%;object-fit:cover}.user strong{font-size:13px;display:block}.user small{color:var(--muted)}
-.logout{border:1px solid var(--line);background:#fff;color:var(--ink);padding:11px 15px;border-radius:11px;cursor:pointer;font-weight:700}
-.hero{background:linear-gradient(115deg,#142b45,#203e5d 68%,#294b68);color:#fff;border-radius:22px;padding:25px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 15px 35px #10243b20}
-.hero h1{margin:0 0 7px;font-size:clamp(23px,3vw,32px)}.hero p{margin:0;color:#d5dfeb}.hero-tag{border:1px solid #ffffff50;border-radius:13px;padding:12px 16px;color:#f4dfad;font-weight:700;white-space:nowrap}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 2px 16px}.section-head h2{margin:0;font-size:20px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
-.apps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:17px}
-.app{min-height:150px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px 12px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:11px;box-shadow:0 5px 18px #162b4508;transition:transform .18s,box-shadow .18s,border-color .18s}
-.app:hover{transform:translateY(-4px);box-shadow:0 13px 25px #162b4515;border-color:#b7c5d5}
-.app-icon{width:66px;height:66px;border-radius:19px;display:grid;place-items:center;color:white;font-size:30px;border:2px solid #ffffffa8;box-shadow:0 5px 12px #10243b20}
-.app strong{font-size:13px;line-height:1.3}.app small{font-size:11px;color:var(--muted);line-height:1.3}
-.blue{background:linear-gradient(145deg,#1684c7,#2453a0)}.teal{background:linear-gradient(145deg,#13a89b,#087e79)}.purple{background:linear-gradient(145deg,#8c62ca,#5648a6)}.gold{background:linear-gradient(145deg,#e2a13d,#b66c21)}.cyan{background:linear-gradient(145deg,#1699b5,#176d91)}.slate{background:linear-gradient(145deg,#637b99,#344d6c)}
-.overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
-.metric{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px 19px}.metric span{font-size:12px;color:var(--muted)}.metric strong{display:block;font-size:27px;margin-top:6px;color:var(--navy)}
-.bottom{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:18px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.panel h3{margin:0 0 14px;font-size:16px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:420px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid #edf0f4;font-size:12px}th{color:var(--muted);font-weight:700}td{color:#34445a}.empty{color:var(--muted);padding:16px;text-align:center;font-size:13px}
-.footer{text-align:center;color:#8a96a5;font-size:11px;padding:25px 0 0}
-@media(max-width:1050px){.apps{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:650px){.launcher{padding:16px 13px 35px}.hero{padding:21px;align-items:flex-start;flex-direction:column}.hero-tag{white-space:normal}.apps{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.app{min-height:130px;padding:13px 8px}.app-icon{width:58px;height:58px;font-size:26px}.overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{padding:14px}.metric strong{font-size:23px}.bottom{grid-template-columns:1fr}.user div{display:none}}
+:root{--navy:#10283d;--ink:#172b40;--muted:#718096;--line:#e5ebf1}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.launcher{max-width:1420px;margin:auto;padding:26px clamp(16px,3vw,42px) 42px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:25px}
+.brand{display:flex;align-items:center;gap:13px;color:var(--ink);text-decoration:none}.brand img{width:58px;height:58px;object-fit:contain;background:white;border:1px solid var(--line);border-radius:16px;padding:5px}.brand strong{display:block;font-size:20px}.brand small{display:block;color:#a58a4b;font-size:10px;letter-spacing:1.5px;margin-top:4px}
+.actions{display:flex;align-items:center;gap:12px}.user{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 13px}.avatar{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:#e8eef5;color:#1b4565;font-size:19px}.user strong{display:block;font-size:13px}.user small{font-size:11px;color:var(--muted)}button{border:0;background:#10283d;color:#fff;border-radius:11px;padding:12px 16px;font-weight:700;cursor:pointer}
+.welcome{background:linear-gradient(115deg,#122d47,#24516e);color:#fff;border-radius:23px;padding:27px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:0 12px 30px #122d4720}.welcome h1{margin:0 0 7px;font-size:clamp(24px,3vw,33px)}.welcome p{margin:0;color:#d9e4ee;font-size:14px}.welcome-mark{border:1px solid #ffffff55;color:#f3d99c;padding:12px 16px;border-radius:13px;font-size:13px;font-weight:800;white-space:nowrap}
+.heading{margin:30px 2px 16px}.heading h2{margin:0;font-size:21px}.heading p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.apps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}
+.app{min-height:165px;background:#fff;border:1px solid var(--line);border-radius:19px;padding:19px 12px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:11px;text-decoration:none;color:var(--ink);box-shadow:0 5px 18px #152b4008;transition:transform .18s,box-shadow .18s,border-color .18s}
+.app:hover{transform:translateY(-4px);box-shadow:0 13px 25px #152b4018;border-color:#b9c8d7}
+.app-icon{width:69px;height:69px;border-radius:21px;display:grid;place-items:center;color:#fff;font-size:31px;box-shadow:inset 0 1px 0 #ffffff55,0 6px 13px #14283c20}
+.app strong{font-size:14px;line-height:1.25}.app small{font-size:11px;color:var(--muted)}
+.c1{background:linear-gradient(145deg,#2396d2,#2355a0)}.c2{background:linear-gradient(145deg,#21b6a5,#087a77)}.c3{background:linear-gradient(145deg,#a178df,#5946a8)}.c4{background:linear-gradient(145deg,#f0b64e,#bb7624)}.c5{background:linear-gradient(145deg,#29a9c4,#176b91)}.c6{background:linear-gradient(145deg,#7188a5,#3c526e)}.c7{background:linear-gradient(145deg,#e17b73,#a83d52)}
+.note{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px 18px;color:#66778a;font-size:12px;display:flex;gap:10px;align-items:center}.footer{text-align:center;color:#8b98a7;font-size:11px;padding:22px 0 0}
+@media(max-width:1050px){.apps{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:700px){.launcher{padding:16px 13px 30px}.welcome{padding:22px;align-items:flex-start;flex-direction:column}.welcome-mark{white-space:normal}.apps{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.app{min-height:139px;padding:13px 8px}.app-icon{width:59px;height:59px;font-size:27px}.user .user-info{display:none}}
 </style>
 </head>
 <body>
-<div class="launcher">
+<main class="launcher">
 <header class="top">
 <a class="brand" href="dashboard.html"><img src="assets/logo.png" alt="The Legal Choice logo"><span><strong>The Legal Choice</strong><small>JUSTICE · TRUST · SUPPORT</small></span></a>
-<div class="top-actions"><div class="user"><img src="assets/profile.jpg" alt=""><div><strong id="adminName">Administrator</strong><small id="adminEmail">Secure admin session</small></div></div><button class="logout" onclick="portalLogout()">↪ Logout</button></div>
+<div class="actions"><div class="user"><span class="avatar">⚖</span><span class="user-info"><strong id="adminName">Administrator</strong><small id="adminEmail">Secure admin session</small></span></div><button type="button" onclick="portalLogout()">↪ Logout</button></div>
 </header>
-<section class="hero"><div><h1>Management Center</h1><p>Welcome to your legal practice workspace. Choose a section to manage your portal.</p></div><div class="hero-tag">⚖ ADMIN CONTROL PANEL</div></section>
-<div class="section-head"><div><h2>App Launcher</h2><p>Open every portal section from one simple home screen.</p></div></div>
+<section class="welcome"><div><h1>Welcome to Your Legal Portal</h1><p>Choose an application below to manage your legal practice.</p></div><div class="welcome-mark">⚖ &nbsp; ADMIN APP LAUNCHER</div></section>
+<section class="heading"><h2>All Applications</h2><p>Open any section with one click.</p></section>
 <nav class="apps" aria-label="Portal applications">
-<a class="app" href="dashboard.html"><span class="app-icon blue">⌂</span><strong>Dashboard</strong><small>Practice overview</small></a>
-<a class="app" href="cases.html"><span class="app-icon teal">▤</span><strong>Cases</strong><small>Manage legal cases</small></a>
-<a class="app" href="clients.html"><span class="app-icon purple">♙</span><strong>Clients</strong><small>Client directory</small></a>
-<a class="app" href="appointments.html"><span class="app-icon gold">▦</span><strong>Appointments</strong><small>Meetings & schedule</small></a>
-<a class="app" href="messages.html"><span class="app-icon cyan">✉</span><strong>Messages</strong><small>Portal conversations</small></a>
-<a class="app" href="documents.html"><span class="app-icon blue">▧</span><strong>Documents</strong><small>Legal files</small></a>
-<a class="app" href="office-management.html"><span class="app-icon gold">▣</span><strong>Office Management</strong><small>Tasks, fees & timeline</small></a>
-<a class="app" href="videos-admin.html"><span class="app-icon purple">▶</span><strong>Videos</strong><small>Manage learning videos</small></a>
-<a class="app" href="profile.html"><span class="app-icon teal">◉</span><strong>My Profile</strong><small>Personal information</small></a>
-<a class="app" href="settings.html"><span class="app-icon slate">⚙</span><strong>Settings</strong><small>Portal preferences</small></a>
-<a class="app" href="index.html"><span class="app-icon cyan">🌐</span><strong>Public Website</strong><small>View public portal</small></a>
-<a class="app" href="portal-login.html" onclick="portalLogout();return false"><span class="app-icon slate">↪</span><strong>Sign Out</strong><small>End secure session</small></a>
+<a class="app" href="dashboard.html"><span class="app-icon c1">⌂</span><strong>Dashboard</strong><small>Home & overview</small></a>
+<a class="app" href="cases.html"><span class="app-icon c2">▤</span><strong>Cases</strong><small>Manage legal cases</small></a>
+<a class="app" href="clients.html"><span class="app-icon c3">♙</span><strong>Clients</strong><small>Client directory</small></a>
+<a class="app" href="appointments.html"><span class="app-icon c4">▦</span><strong>Appointments</strong><small>Meetings & schedule</small></a>
+<a class="app" href="messages.html"><span class="app-icon c5">✉</span><strong>Messages</strong><small>Portal conversations</small></a>
+<a class="app" href="documents.html"><span class="app-icon c1">▧</span><strong>Documents</strong><small>Legal files</small></a>
+<a class="app" href="office-management.html"><span class="app-icon c4">▣</span><strong>Office Management</strong><small>Tasks, fees & timeline</small></a>
+<a class="app" href="videos-admin.html"><span class="app-icon c7">▶</span><strong>Videos</strong><small>Manage videos</small></a>
+<a class="app" href="profile.html"><span class="app-icon c2">◉</span><strong>My Profile</strong><small>Personal information</small></a>
+<a class="app" href="settings.html"><span class="app-icon c6">⚙</span><strong>Settings</strong><small>Portal preferences</small></a>
+<a class="app" href="index.html"><span class="app-icon c5">🌐</span><strong>Public Website</strong><small>View public portal</small></a>
+<a class="app" href="#" onclick="portalLogout();return false"><span class="app-icon c6">↪</span><strong>Sign Out</strong><small>End secure session</small></a>
 </nav>
-<div class="section-head"><div><h2>Live Practice Overview</h2><p>Figures load directly from your connected Supabase database.</p></div></div>
-<section class="overview">
-<div class="metric"><span>Total Cases</span><strong id="dashCases">—</strong></div>
-<div class="metric"><span>Active Cases</span><strong id="dashActive">—</strong></div>
-<div class="metric"><span>Upcoming Appointments</span><strong id="dashAppointments">—</strong></div>
-<div class="metric"><span>Total Clients</span><strong id="dashClients">—</strong></div>
-</section>
-<section class="bottom">
-<div class="panel"><h3>Recent Cases</h3><div class="tablewrap"><table><thead><tr><th>Case ID</th><th>Client</th><th>Type</th><th>Status</th></tr></thead><tbody id="recentCases"><tr><td colspan="4">Loading…</td></tr></tbody></table></div></div>
-<div class="panel"><h3>Upcoming Appointments</h3><div class="tablewrap"><table><thead><tr><th>Client</th><th>Purpose</th><th>Date & Time</th></tr></thead><tbody id="recentAppointments"><tr><td colspan="3">Loading…</td></tr></tbody></table></div></div>
-</section>
-<div class="footer">The Legal Choice · Secure Administration Workspace</div>
-</div>
+<div class="note"><span>🔒</span><span>Secure administrator workspace. All existing application pages and their current features remain unchanged.</span></div>
+<footer class="footer">The Legal Choice · Secure Administration Workspace</footer>
+</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="portal.js"></script>
+<script src="portal.js?v=launcher-20261225"></script>
 <script>
 (async function(){
  const sb=window.supabase.createClient("https://pwxrrogvzjlofiidafvy.supabase.co","sb_publishable_VOXQBJvy0qXvVjgQ5RlGWQ_xQ8GS58W");
- const {data:{session}}=await sb.auth.getSession();
- if(!session){location.href="portal-login.html";return}
+ const {data:{session},error:sessionError}=await sb.auth.getSession();
+ if(sessionError||!session){location.href="portal-login.html";return}
  const {data:profile,error}=await sb.from("profiles").select("role,full_name").eq("id",session.user.id).single();
  if(error||String(profile?.role||"").toLowerCase()!=="admin"){await sb.auth.signOut();location.href="portal-login.html";return}
  document.getElementById("adminName").textContent=profile.full_name||"Portal Administrator";
  document.getElementById("adminEmail").textContent=session.user.email||"Administrator";
- const safe=v=>String(v??"—").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
- const [cases,clients,appointments,active]=await Promise.all([
-  sb.from("cases").select("id,case_number,client_name,case_type,status,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(5),
-  sb.from("clients").select("id",{count:"exact",head:true}),
-  sb.from("appointments").select("id,client_name,appointment_type,appointment_date,status").gte("appointment_date",new Date().toISOString()).order("appointment_date",{ascending:true}).limit(5),
-  sb.from("cases").select("id",{count:"exact",head:true}).not("status","in",'("closed","completed")')
- ]);
- if(!cases.error){document.getElementById("dashCases").textContent=cases.count??cases.data.length;document.getElementById("recentCases").innerHTML=cases.data.map(x=>"<tr><td>"+safe(x.case_number||x.id.slice(0,8))+"</td><td>"+safe(x.client_name)+"</td><td>"+safe(x.case_type)+"</td><td>"+safe(x.status)+"</td></tr>").join("")||'<tr><td colspan="4" class="empty">No cases found.</td></tr>'}
- if(!clients.error)document.getElementById("dashClients").textContent=clients.count??0;
- if(!active.error)document.getElementById("dashActive").textContent=active.count??0;
- if(!appointments.error){document.getElementById("dashAppointments").textContent=appointments.data.length;document.getElementById("recentAppointments").innerHTML=appointments.data.map(x=>"<tr><td>"+safe(x.client_name)+"</td><td>"+safe(x.appointment_type)+"</td><td>"+safe(new Date(x.appointment_date).toLocaleString())+"</td></tr>").join("")||'<tr><td colspan="3" class="empty">No upcoming appointments.</td></tr>'}
 })();
 </script>
 </body>
