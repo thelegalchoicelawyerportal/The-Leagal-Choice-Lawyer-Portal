@@ -1,5 +1,5 @@
 # Portal upgrade — Phase 1
-This branch adds an administrator-controlled public media library and a public CMS content route. The work is additive and keeps the existing production branch unchanged until review and merge.
+Phase 1 has been merged into main. The work was additive; existing portal tables and client/case records were preserved.
 
 ## Included
 - `media-library.html`: admin-only image upload, listing, URL copy and deletion. JPEG/PNG/WEBP/GIF only, 10 MB cap.
