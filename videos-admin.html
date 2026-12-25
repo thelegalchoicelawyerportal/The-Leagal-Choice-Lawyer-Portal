@@ -325,7 +325,7 @@ src="assets/profile.jpg">
 <div>
 <h1>Videos Management</h1>
 <p class="muted">
-Manage YouTube videos displayed on The Legal Choice website.
+Manage MP4 uploads and YouTube videos displayed on The Legal Choice website.
 </p>
 </div>
 
@@ -359,12 +359,17 @@ placeholder="Enter video title">
 
 
 <div class="field">
+<label for="videoType">Video Source</label>
+<select id="videoType"><option value="youtube">YouTube Link</option><option value="mp4">Upload MP4 from Computer</option></select>
+</div>
+<div class="field" id="youtubeField">
 <label for="youtubeUrl">YouTube Video Link</label>
-<input
-id="youtubeUrl"
-type="url"
-required
-placeholder="https://www.youtube.com/watch?v=...">
+<input id="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
+</div>
+<div class="field hidden" id="mp4Field">
+<label for="mp4File">MP4 Video File (maximum 500 MB)</label>
+<input id="mp4File" type="file" accept="video/mp4,.mp4">
+<p class="muted">Only MP4 video files are accepted.</p>
 </div>
 
 
