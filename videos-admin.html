@@ -512,8 +512,19 @@ document.getElementById("editingId");
 const titleInput =
 document.getElementById("title");
 
-const youtubeUrlInput =
-document.getElementById("youtubeUrl");
+const youtubeUrlInput = document.getElementById("youtubeUrl");
+const videoTypeInput = document.getElementById("videoType");
+const mp4FileInput = document.getElementById("mp4File");
+const mp4Field = document.getElementById("mp4Field");
+const youtubeField = document.getElementById("youtubeField");
+let editingVideo = null;
+videoTypeInput.addEventListener("change", function(){
+    const mp4 = videoTypeInput.value === "mp4";
+    mp4Field.classList.toggle("hidden", !mp4);
+    youtubeField.classList.toggle("hidden", mp4);
+    youtubeUrlInput.required = !mp4;
+    mp4FileInput.required = mp4 && !(editingVideo && editingVideo.video_type === "mp4" && editingVideo.video_url);
+});
 
 const categoryInput =
 document.getElementById("category");
@@ -830,164 +841,66 @@ url,
 }
 
 
-videoForm.addEventListener(
-"submit",
-async function(event){
-
-event.preventDefault();
-
-
-const title =
-titleInput.value.trim();
-
-const youtubeUrl =
-youtubeUrlInput.value.trim();
-
-const category =
-categoryInput.value;
-
-const description =
-descriptionInput.value.trim();
-
-
-const youtubeId =
-getYouTubeId(youtubeUrl);
-
-
-if(!youtubeId){
-
-showMessage(
-"Please enter a valid YouTube video link.",
-"error"
-);
-
-return;
-
-}
-
-
-saveButton.disabled = true;
-
-saveButton.textContent =
-editingId.value
-? "Updating..."
-: "Adding...";
-
-
-try{
-
-const {
-data:sessionData
-} =
-await supabaseClient.auth.getSession();
-
-
-if(
-!sessionData ||
-!sessionData.session
-){
-
-throw new Error(
-"Your admin session has expired. Please login again."
-);
-
-}
-
-
-const user =
-sessionData.session.user;
-
-
-if(editingId.value){
-
-const {error} =
-await supabaseClient
-.from("videos")
-.update({
-
-title:title,
-youtube_url:youtubeUrl,
-category:category,
-description:description,
-youtube_id:youtubeId,
-updated_at:new Date().toISOString()
-
-})
-.eq("id",editingId.value)
-.eq("created_by",user.id);
-
-
-if(error){
-
-throw error;
-
-}
-
-
-showMessage(
-"Video updated successfully.",
-"success"
-);
-
-}else{
-
-const {error} =
-await supabaseClient
-.from("videos")
-.insert({
-
-title:title,
-youtube_url:youtubeUrl,
-category:category,
-description:description,
-youtube_id:youtubeId,
-created_by:user.id
-
+videoForm.addEventListener("submit", async function(event){
+    event.preventDefault();
+    const title = titleInput.value.trim();
+    const videoType = videoTypeInput.value;
+    const youtubeUrl = youtubeUrlInput.value.trim();
+    const selectedFile = mp4FileInput.files && mp4FileInput.files[0];
+    const category = categoryInput.value;
+    const description = descriptionInput.value.trim();
+    let youtubeId = null;
+    if(videoType === "youtube"){
+        youtubeId = getYouTubeId(youtubeUrl);
+        if(!youtubeId){ showMessage("Please enter a valid YouTube video link.", "error"); return; }
+    }else{
+        if(selectedFile && (selectedFile.type !== "video/mp4" || !selectedFile.name.toLowerCase().endsWith(".mp4"))){ showMessage("Please select a valid MP4 video file.", "error"); return; }
+        if(selectedFile && selectedFile.size > 524288000){ showMessage("MP4 file must be 500 MB or smaller.", "error"); return; }
+        if(!selectedFile && !(editingVideo && editingVideo.video_type === "mp4" && editingVideo.video_url)){ showMessage("Please choose an MP4 video file.", "error"); return; }
+    }
+    saveButton.disabled = true;
+    saveButton.textContent = editingId.value ? "Saving..." : "Adding...";
+    let uploadedPath = videoType === "mp4" && editingVideo ? editingVideo.storage_path : null;
+    let uploadedUrl = videoType === "mp4" && editingVideo ? editingVideo.video_url : null;
+    try{
+        const sessionResult = await supabaseClient.auth.getSession();
+        const session = sessionResult.data && sessionResult.data.session;
+        if(!session) throw new Error("Your admin session has expired. Please login again.");
+        const user = session.user;
+        if(videoType === "mp4" && selectedFile){
+            uploadedPath = user.id + "/" + crypto.randomUUID() + ".mp4";
+            const uploadResult = await supabaseClient.storage.from("videos").upload(uploadedPath, selectedFile, {contentType:"video/mp4", cacheControl:"3600", upsert:false});
+            if(uploadResult.error) throw uploadResult.error;
+            uploadedUrl = supabaseClient.storage.from("videos").getPublicUrl(uploadedPath).data.publicUrl;
+        }
+        const payload = {title:title, category:category, description:description, video_type:videoType, youtube_url:videoType === "youtube" ? youtubeUrl : null, youtube_id:videoType === "youtube" ? youtubeId : null, video_url:videoType === "mp4" ? uploadedUrl : null, storage_path:videoType === "mp4" ? uploadedPath : null, updated_at:new Date().toISOString()};
+        let saveError = null;
+        if(editingId.value){
+            const result = await supabaseClient.from("videos").update(payload).eq("id",editingId.value).eq("created_by",user.id);
+            saveError = result.error;
+        }else{
+            const result = await supabaseClient.from("videos").insert({...payload, created_by:user.id});
+            saveError = result.error;
+        }
+        if(saveError){
+            if(videoType === "mp4" && selectedFile && uploadedPath) await supabaseClient.storage.from("videos").remove([uploadedPath]);
+            throw saveError;
+        }
+        if(editingVideo && editingVideo.storage_path && (videoType !== "mp4" || editingVideo.storage_path !== uploadedPath)){
+            const cleanup = await supabaseClient.storage.from("videos").remove([editingVideo.storage_path]);
+            if(cleanup.error) console.warn("Old video cleanup failed:", cleanup.error.message);
+        }
+        showMessage(editingId.value ? "Video updated successfully." : "Video added successfully.", "success");
+        resetForm();
+        await loadVideos();
+    }catch(error){
+        console.error(error);
+        showMessage(error.message || "Something went wrong.", "error");
+    }finally{
+        saveButton.disabled = false;
+        saveButton.textContent = editingId.value ? "Update Video" : "Add Video";
+    }
 });
-
-
-if(error){
-
-throw error;
-
-}
-
-
-showMessage(
-"Video added successfully.",
-"success"
-);
-
-}
-
-
-resetForm();
-
-await loadVideos();
-
-
-}catch(error){
-
-console.error(error);
-
-showMessage(
-error.message || "Something went wrong.",
-"error"
-);
-
-}finally{
-
-saveButton.disabled = false;
-
-saveButton.textContent =
-editingId.value
-? "Update Video"
-: "Add Video";
-
-}
-
-});
-
 
 async function editVideo(id){
 
