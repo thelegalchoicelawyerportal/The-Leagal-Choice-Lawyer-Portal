@@ -789,6 +789,8 @@ ADVOCATES & LEGAL CONSULTANTS
 
 <a href="articles.html">Articles</a>
 
+<a href="judgments.html">Judgments</a>
+
 <a href="videos.html">Videos</a>
 
 <a href="faq.html">FAQ</a>
@@ -1126,6 +1128,17 @@ Contact the Office
 
 </section>
 
+
+<section class="section alt" id="recent-judgments">
+<div class="container">
+<span class="eyebrow">Legal Research Library</span>
+<h2>Recent Court Judgments</h2>
+<p class="lead">Explore published court decisions and legal references from our judgments library.</p>
+<div id="homeJudgmentsGrid" class="grid g3"><div class="card"><p>Loading published judgments…</p></div></div>
+<div class="actions"><a class="btn" href="judgments.html">Browse All Judgments</a></div>
+</div>
+</section>
+
 </main>
 
 
@@ -1199,6 +1212,11 @@ Services
 <p>
 <a href="articles.html">
 Legal Articles
+</a>
+</p>
+<p>
+<a href="judgments.html">
+Court Judgments
 </a>
 </p>
 
@@ -1664,5 +1682,20 @@ closeLegalChat();
  }catch(e){console.warn("Public CMS content could not load:",e);}
 })();
 </script>
+
+<script id="home-judgments-loader">
+(async function(){
+ const client=window.supabase.createClient("https://pwxrrogvzjlofiidafvy.supabase.co","sb_publishable_VOXQBJvy0qXvVjgQ5RlGWQ_xQ8GS58W");
+ const root=document.getElementById("homeJudgmentsGrid"); if(!root)return;
+ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ try{
+  const {data,error}=await client.from("judgments").select("id,title,slug,court,case_number,citation,decision_date,summary,file_path").eq("status","published").eq("is_featured",true).order("decision_date",{ascending:false}).limit(3);
+  if(error)throw error;
+  if(!data?.length){root.innerHTML='<div class="card"><h3>Judgments Library</h3><p>Published court decisions will appear here.</p><a class="btn dark" href="judgments.html">Explore Library</a></div>';return;}
+  root.innerHTML=data.map(j=>'<article class="card"><div class="eyebrow">'+esc(j.court)+'</div><h3>'+esc(j.title)+'</h3><p>'+(j.case_number?'Case: '+esc(j.case_number):'')+'</p><p>'+(j.decision_date?new Date(j.decision_date+'T00:00:00').toLocaleDateString():'')+'</p><p>'+esc(j.summary||'Read the published judgment.')+'</p><a class="btn dark" href="judgments.html#'+encodeURIComponent(j.slug)+'">View Judgment</a></article>').join("");
+ }catch(e){root.innerHTML='<div class="card"><p>Judgments library is temporarily unavailable.</p><a href="judgments.html">Open Judgments Library</a></div>';console.warn(e);}
+})();
+</script>
+
 </body>
 </html>
