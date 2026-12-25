@@ -788,7 +788,7 @@ ADVOCATES & LEGAL CONSULTANTS
 <a href="matters.html">Matters</a>
 
 <a href="articles.html">Articles</a>
-<a href="content.html?type=article">Legal Updates</a>
+<a href="legal-library.html?type=article">Legal Updates</a>
 
 <a href="judgments.html">Judgments</a>
 
@@ -1681,12 +1681,12 @@ closeLegalChat();
    const section=document.createElement("section");section.className="cms-public";
    const byType={};groups.forEach(x=>(byType[x.content_type]??=[]).push(x));
    const labels={service:"Legal Services",lawyer:"Our Lawyers",article:"Latest Articles",faq:"Frequently Asked Questions",testimonial:"Client Feedback"};
-   section.innerHTML='<div class="container">'+Object.entries(byType).map(([type,rows])=>'<div style="margin:0 0 34px"><div class="kicker">'+esc(labels[type]||type)+'</div><h2>'+esc(labels[type]||type)+'</h2><div class="cms-grid">'+rows.map(x=>'<article class="cms-card">'+(x.image_url?'<img src="'+esc(x.image_url)+'" alt="'+esc(x.title)+'" loading="lazy">':'')+'<div class="cms-type">'+esc(type)+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.summary||x.body||"")+'</p><a href="content.html?slug='+encodeURIComponent(x.slug)+'" aria-label="Read '+esc(x.title)+'">Read More →</a></article>').join("")+'</div><p><a href="content.html?type='+encodeURIComponent(type)+'">View all '+esc(labels[type]||type)+' →</a></p></div>').join("")+'</div>';
+   section.innerHTML='<div class="container">'+Object.entries(byType).map(([type,rows])=>'<div style="margin:0 0 34px"><div class="kicker">'+esc(labels[type]||type)+'</div><h2>'+esc(labels[type]||type)+'</h2><div class="cms-grid">'+rows.map(x=>'<article class="cms-card">'+(x.image_url?'<img src="'+esc(x.image_url)+'" alt="'+esc(x.title)+'" loading="lazy">':'')+'<div class="cms-type">'+esc(type)+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.summary||x.body||"")+'</p><a href="legal-library.html?slug='+encodeURIComponent(x.slug)+'" aria-label="Read '+esc(x.title)+'">Read More →</a></article>').join("")+'</div><p><a href="legal-library.html?type='+encodeURIComponent(type)+'">View all '+esc(labels[type]||type)+' →</a></p></div>').join("")+'</div>';
    main.insertBefore(section,footer);
   }
   if(main&&footer&&pages.length){
    const pageSection=document.createElement("section");pageSection.className="cms-pages";
-   pageSection.innerHTML='<div class="container"><div class="kicker">Firm Information</div><h2>Explore Legal Resources</h2><div class="cms-grid">'+pages.map(p=>'<article class="cms-card"><h3>'+esc(p.title)+'</h3><p>'+esc(p.summary||"")+'</p><a href="content.html?slug='+encodeURIComponent(p.slug)+'">Open Page →</a></article>').join("")+'</div></div>';
+   pageSection.innerHTML='<div class="container"><div class="kicker">Firm Information</div><h2>Explore Legal Resources</h2><div class="cms-grid">'+pages.map(p=>'<article class="cms-card"><h3>'+esc(p.title)+'</h3><p>'+esc(p.summary||"")+'</p><a href="legal-library.html?slug='+encodeURIComponent(p.slug)+'">Open Page →</a></article>').join("")+'</div></div>';
    main.insertBefore(pageSection,footer);
   }
  }catch(e){console.warn("Public CMS content could not load:",e);}
