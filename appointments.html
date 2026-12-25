@@ -860,6 +860,7 @@ window.supabase.createClient(
 
 let appointments = [];
 let currentUser = null;
+let currentRole = 'lawyer';
 
 
 async function getCurrentUser(){
@@ -900,14 +901,13 @@ async function loadAppointments(){
             return;
         }
 
+        let query = appointmentsSupabase.from("appointments").select("*");
+        if(currentRole !== "admin") query = query.eq("created_by",user.id);
         const {
             data,
             error
         } =
-        await appointmentsSupabase
-        .from("appointments")
-        .select("*")
-        .eq("created_by",user.id)
+        await query
         .order(
             "appointment_date",
             {ascending:true}
@@ -1528,12 +1528,9 @@ async function saveAppointment(event){
 
         if(id){
 
-            result =
-            await appointmentsSupabase
-            .from("appointments")
-            .update(appointmentData)
-            .eq("id",id)
-            .eq("created_by",user.id);
+            let updateQuery = appointmentsSupabase.from("appointments").update(appointmentData).eq("id",id);
+            if(currentRole !== "admin") updateQuery = updateQuery.eq("created_by",user.id);
+            result = await updateQuery;
 
         }else{
 
@@ -1705,7 +1702,7 @@ async function deleteAppointment(id){
         .from("appointments")
         .delete()
         .eq("id",id)
-        .eq("created_by",user.id);
+        .eq("created_by",currentRole === "admin" ? appointment.created_by : user.id);
 
         if(error){
             throw error;
