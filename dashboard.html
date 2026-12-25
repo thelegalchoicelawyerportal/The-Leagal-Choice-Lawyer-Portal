@@ -174,17 +174,51 @@ body:has(#welcomeMascot.is-running)::before{content:"";position:fixed;inset:0;z-
  const key='tlcWelcomeMascotPosition';
  let voiceUsed=false;
  function speakWelcome(){
+  // Speech is generated live by the browser's built-in speech engine.
+  // No downloaded recording, external audio file, or audio URL is used.
   if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){
-   bubble.querySelector('span').textContent='Your browser does not support spoken welcome messages.';
+   bubble.querySelector('span').textContent='This browser does not support spoken messages. Please try the speaker in a modern browser.';
    mascot.classList.add('bubble-visible');return;
   }
-  window.speechSynthesis.cancel();
+  const engine=window.speechSynthesis;
+  engine.cancel();
   const speech=new SpeechSynthesisUtterance('Hello! Welcome back to The Legal Choice. Have a wonderful day!');
-  speech.lang='en-US';speech.rate=0.93;speech.pitch=1.55;speech.volume=1;
-  const voices=window.speechSynthesis.getVoices();
-  const preferred=voices.find(v=>/^en-US/i.test(v.lang)&&/female|samantha|aria|jenny|zira/i.test(v.name))||voices.find(v=>/^en-US/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
-  if(preferred)speech.voice=preferred;
-  window.speechSynthesis.speak(speech);
+  speech.lang='en-US';
+  speech.rate=0.91;
+  speech.pitch=1.32;
+  speech.volume=1;
+  speech.onstart=()=>mascot.classList.add('bubble-visible');
+  speech.onerror=(event)=>{
+   if(event.error==='not-allowed'||event.error==='audio-busy'){
+    bubble.querySelector('span').textContent='Tap the speaker button to hear your welcome message.';
+    mascot.classList.add('bubble-visible');
+   }
+  };
+  const selectVoiceAndSpeak=()=>{
+   const voices=engine.getVoices();
+   const english=voices.filter(v=>/^en(-|_)/i.test(v.lang));
+   const friendly=english.find(v=>/samantha|ava|jenny|aria|zira|susan|karen|google us english/i.test(v.name));
+   const american=english.find(v=>/^en-US/i.test(v.lang));
+   const chosen=friendly||american||english[0];
+   if(chosen)speech.voice=chosen;
+   engine.speak(speech);
+  };
+  // Some browsers load their available system voices asynchronously.
+  const available=engine.getVoices();
+  if(available.length){
+   selectVoiceAndSpeak();
+  }else{
+   let started=false;
+   const startOnce=()=>{
+    if(started)return;
+    started=true;
+    engine.removeEventListener?.('voiceschanged',startOnce);
+    clearTimeout(voiceFallback);
+    selectVoiceAndSpeak();
+   };
+   const voiceFallback=setTimeout(startOnce,900);
+   engine.addEventListener?.('voiceschanged',startOnce,{once:true});
+  }
  }
  voiceButton.addEventListener('click',e=>{e.stopPropagation();speakWelcome();});
  let drag=null, hideTimer;
@@ -235,7 +269,7 @@ body:has(#welcomeMascot.is-running)::before{content:"";position:fixed;inset:0;z-
   requestAnimationFrame(()=>mascot.classList.add('is-running'));
   setTimeout(dock,7900);
  }
- // Try the greeting once on entry; the speaker button remains available if autoplay is blocked.
+ // Start the coded welcome speech during the center reveal. Browsers may require a user tap.
  setTimeout(()=>{if(!voiceUsed){voiceUsed=true;mascot.classList.add('bubble-visible');speakWelcome();}},3150);
  window.addEventListener('resize',()=>{
   if(!mascot.classList.contains('is-docked'))return;
