@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thelegalchoicelawyerportal.github.io/The-Leagal-Choice-Lawyer-Portal/sitemap.xml
