@@ -1,0 +1,20 @@
+-- Consolidate staff policies so each table has one permissive policy per operation.
+drop policy if exists "Admins manage lead inquiries" on public.lead_inquiries;
+create policy "Admins read lead inquiries" on public.lead_inquiries for select to authenticated using(private.is_portal_admin());
+create policy "Admins update lead inquiries" on public.lead_inquiries for update to authenticated using(private.is_portal_admin()) with check(private.is_portal_admin());
+create policy "Admins delete lead inquiries" on public.lead_inquiries for delete to authenticated using(private.is_portal_admin());
+drop policy if exists "Admins manage staff attendance" on public.staff_attendance;
+drop policy if exists "Staff read own attendance" on public.staff_attendance;
+drop policy if exists "Staff check in" on public.staff_attendance;
+drop policy if exists "Staff check out" on public.staff_attendance;
+create policy "Staff and admins read attendance" on public.staff_attendance for select to authenticated using(private.is_portal_admin() or staff_id=(select auth.uid()));
+create policy "Staff and admins insert attendance" on public.staff_attendance for insert to authenticated with check(private.is_portal_admin() or (staff_id=(select auth.uid()) and check_in is not null and check_out is null and status in ('present','late') and exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role='lawyer')));
+create policy "Staff and admins update attendance" on public.staff_attendance for update to authenticated using(private.is_portal_admin() or staff_id=(select auth.uid())) with check(private.is_portal_admin() or (staff_id=(select auth.uid()) and check_out is not null));
+create policy "Admins delete attendance" on public.staff_attendance for delete to authenticated using(private.is_portal_admin());
+drop policy if exists "Admins manage staff leave" on public.staff_leave_requests;
+drop policy if exists "Staff read own leave requests" on public.staff_leave_requests;
+drop policy if exists "Staff submit own leave requests" on public.staff_leave_requests;
+create policy "Staff and admins read leave requests" on public.staff_leave_requests for select to authenticated using(private.is_portal_admin() or staff_id=(select auth.uid()));
+create policy "Staff and admins submit leave requests" on public.staff_leave_requests for insert to authenticated with check(private.is_portal_admin() or (staff_id=(select auth.uid()) and status='pending' and reviewed_by is null and reviewed_at is null));
+create policy "Admins update leave requests" on public.staff_leave_requests for update to authenticated using(private.is_portal_admin()) with check(private.is_portal_admin());
+create policy "Admins delete leave requests" on public.staff_leave_requests for delete to authenticated using(private.is_portal_admin());
