@@ -491,17 +491,7 @@ Logout
 
 <script>
 
-const SUPABASE_URL =
-"https://pwxrrogvzjlofiidafvy.supabase.co";
-
-const SUPABASE_ANON_KEY =
-"sb_publishable_VOXQBJvy0qXvVjgQ5RlGWQ_xQ8GS58W";
-
-const supabaseClient =
-window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_ANON_KEY
-);
+// Reuse supabaseClient and project constants initialized by portal.js.
 
 
 const videoForm =
@@ -719,15 +709,19 @@ empty.classList.add("hidden");
 videoGrid.innerHTML = "";
 
 
-const {data,error} =
-await supabaseClient
-.from("videos")
-.select("*")
-.order("created_at",{ascending:false});
-
-
+let data = null;
+let error = null;
+try {
+    const result = await supabaseClient
+        .from("videos")
+        .select("*")
+        .order("created_at",{ascending:false});
+    data = result.data;
+    error = result.error;
+} catch(requestError) {
+    error = requestError;
+}
 loading.classList.add("hidden");
-
 
 if(error){
 
