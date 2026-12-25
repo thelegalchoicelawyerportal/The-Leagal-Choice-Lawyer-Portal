@@ -990,6 +990,7 @@ const user =
 sessionData.session.user;
 
 
+const {data:oldVideo} = await supabaseClient.from("videos").select("storage_path").eq("id",id).maybeSingle();
 const {error} =
 await supabaseClient
 .from("videos")
@@ -1005,6 +1006,10 @@ throw error;
 }
 
 
+if(oldVideo && oldVideo.storage_path){
+    const cleanup = await supabaseClient.storage.from("videos").remove([oldVideo.storage_path]);
+    if(cleanup.error) console.warn("MP4 cleanup failed:", cleanup.error.message);
+}
 showMessage(
 "Video deleted successfully.",
 "success"
@@ -1037,6 +1042,10 @@ resetForm();
 function resetForm(){
 
 editingId.value = "";
+editingVideo = null;
+videoTypeInput.value = "youtube";
+videoTypeInput.dispatchEvent(new Event("change"));
+mp4FileInput.value = "";
 
 titleInput.value = "";
 
@@ -1049,7 +1058,7 @@ descriptionInput.value = "";
 
 
 formTitle.textContent =
-"Add YouTube Video";
+"Add Video";
 
 saveButton.textContent =
 "Add Video";
