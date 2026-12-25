@@ -517,7 +517,7 @@ async function loadSettings() {
             error
         } = await supabaseClient
 
-            .from("Profile")
+            .from("profiles")
 
             .select(`
                 id,
@@ -711,7 +711,7 @@ async function saveSettings() {
             error: profileError
         } = await supabaseClient
 
-            .from("Profile")
+            .from("profiles")
 
             .update({
 
