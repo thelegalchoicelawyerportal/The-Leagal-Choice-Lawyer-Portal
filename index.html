@@ -726,6 +726,10 @@ overflow-y:auto
 
 }
 </style>
+
+<style id="cms-public-styles">
+.cms-public{padding:58px 0;border-top:1px solid rgba(201,163,74,.2)}.cms-public h2{font-size:34px;color:#f7f8fa}.cms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.cms-card{background:#0b1a2a;border:1px solid rgba(201,163,74,.22);border-radius:13px;padding:20px}.cms-card img{width:100%;height:155px;object-fit:cover;border-radius:9px;margin-bottom:12px}.cms-card h3{color:#e8c96f;margin:6px 0}.cms-card p{color:#c5cfda;margin:6px 0}.cms-type{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#d9b75d;font-weight:800}
+</style>
 </head>
 
 <body>
@@ -1631,5 +1635,34 @@ closeLegalChat();
 
 </script>
 
+
+<script id="public-cms-loader">
+(async function(){
+ const client=window.supabase.createClient("https://pwxrrogvzjlofiidafvy.supabase.co","sb_publishable_VOXQBJvy0qXvVjgQ5RlGWQ_xQ8GS58W");
+ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ try{
+  const [{data:settings},{data:items}]=await Promise.all([
+   client.from("website_settings").select("setting_value").eq("setting_key","public_profile").maybeSingle(),
+   client.from("website_content").select("content_type,title,summary,body,image_url,slug,sort_order").eq("status","published").order("sort_order").order("published_at",{ascending:false}).limit(30)
+  ]);
+  const v=settings?.setting_value||{};
+  if(v.headline){const h=document.querySelector(".hero h1");if(h)h.textContent=v.headline;}
+  if(v.intro){const p=document.querySelector(".hero p.lead");if(p)p.textContent=v.intro;}
+  if(v.site_name){document.title=document.title.replace("The Legal Choice",v.site_name);}
+  const main=document.querySelector("main"), footer=document.querySelector("footer");
+  const groups=(items||[]).filter(x=>x.content_type!=="page");
+  if(main&&footer&&groups.length){
+   const section=document.createElement("section");section.className="cms-public";
+   const byType={};groups.forEach(x=>(byType[x.content_type]??=[]).push(x));
+   const labels={service:"Legal Services",lawyer:"Our Lawyers",article:"Latest Articles",faq:"Frequently Asked Questions",testimonial:"Client Testimonials"};
+   section.innerHTML='<div class="container">'+Object.entries(byType).map(([type,rows])=>'<div style="margin-bottom:34px"><div class="kicker">'+esc(labels[type]||type)+'</div><h2>'+esc(labels[type]||type)+'</h2><div class="cms-grid">'+rows.map(x=>'<article class="cms-card">'+(x.image_url?'<img src="'+esc(x.image_url)+'" alt="'+esc(x.title)+'" loading="lazy">':'')+'<div class="cms-type">'+esc(type)+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.summary||x.body||"")+'</p></article>').join("")+'</div></div>').join("")+'</div>';
+   main.insertBefore(section,footer);
+  }
+  if(v.phone){document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.href="tel:"+v.phone.replace(/[^+0-9]/g,""));}
+  if(v.email){document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.href="mailto:"+v.email);}
+  if(v.whatsapp){document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>a.href="https://wa.me/"+v.whatsapp.replace(/\D/g,""));}
+ }catch(e){console.warn("Public CMS content could not load:",e);}
+})();
+</script>
 </body>
 </html>
