@@ -788,10 +788,10 @@ Professional legal information website
 <script>
 
 const CHAT_SUPABASE_URL =
-"https://ibzxisfangonytpknthu.supabase.co";
+"https://pwxrrogvzjlofiidafvy.supabase.co";
 
 const CHAT_SUPABASE_KEY =
-"sb_publishable_S0YKbX1MIaBB9HxL5KoEAw_X0mymq8q";
+"sb_publishable_VOXQBJvy0qXvVjgQ5RlGWQ_xQ8GS58W";
 
 const legalChatSupabase =
 window.supabase.createClient(
@@ -941,25 +941,29 @@ closeLegalChat();
 <!-- WHATSAPP CONSULTATION FORM -->
 
 <script>
-function sendWA(e){
-
+async function sendWA(e){
 e.preventDefault();
-
-var msg =
-'New Consultation Request\n\n' +
-'Name: ' + document.getElementById('name').value + '\n' +
-'Phone: ' + document.getElementById('phone').value + '\n' +
-'Email: ' + document.getElementById('email').value + '\n' +
-'Matter: ' + document.getElementById('matter').value + '\n' +
-'Method: ' + document.getElementById('method').value + '\n' +
-'Details: ' + document.getElementById('details').value;
-
-window.open(
-'https://wa.me/923155729250?text=' +
-encodeURIComponent(msg),
-'_blank'
-);
-
+const name=document.getElementById('name').value.trim();
+const phone=document.getElementById('phone').value.trim();
+const email=document.getElementById('email').value.trim();
+const matter=document.getElementById('matter').value;
+const method=document.getElementById('method').value;
+const details=document.getElementById('details').value.trim();
+const button=e.submitter;
+button.disabled=true;button.textContent='Saving request…';
+const msg='New Consultation Request\\n\\nName: '+name+'\\nPhone: '+phone+'\\nEmail: '+email+'\\nMatter: '+matter+'\\nMethod: '+method+'\\nDetails: '+details;
+try{
+ const {error}=await legalChatSupabase.from('lead_inquiries').insert({full_name:name,phone,email:email||null,practice_area:matter,consultation_method:method,message:details,source:'consultation'});
+ if(error)throw error;
+ button.textContent='Opening WhatsApp…';
+ window.open('https://wa.me/923155729250?text='+encodeURIComponent(msg),'_blank');
+ button.textContent='Request saved';
+}catch(err){
+ console.error('Lead submission failed',err);
+ alert('Your request could not be saved automatically. WhatsApp will open so you can still send it.');
+ window.open('https://wa.me/923155729250?text='+encodeURIComponent(msg),'_blank');
+ button.textContent='Send Request on WhatsApp';
+}finally{button.disabled=false}
 }
 </script>
 
