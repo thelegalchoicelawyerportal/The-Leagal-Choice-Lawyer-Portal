@@ -1207,10 +1207,10 @@ Case Details
 ========================================== */
 
 const CASES_SUPABASE_URL =
-"https://ibzxisfangonytpknthu.supabase.co";
+"https://pwxrrogvzjlofiidafvy.supabase.co";
 
 const CASES_SUPABASE_KEY =
-"sb_publishable_S0YKbX1MIaBB9HxL5KoEAw_X0mymq8q";
+"sb_publishable_VOXQBJvy0qXvVjgQ5RlGWQ_xQ8GS58W";
 
 
 const casesSupabase =
@@ -1355,7 +1355,7 @@ async function updateProfileHeader(){
         data:profile
     } =
     await casesSupabase
-    .from("Profile")
+    .from("profiles")
     .select(
         "full_name,profile_image"
     )
