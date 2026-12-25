@@ -886,6 +886,11 @@ async function getCurrentUser(){
     currentUser =
     data.session.user;
 
+    const {data:profile,error:profileError}=await appointmentsSupabase
+        .from("profiles").select("role").eq("id",currentUser.id).maybeSingle();
+    if(profileError){console.error(profileError);alert("Unable to verify your portal role.");return null}
+    currentRole=String(profile?.role||"lawyer").toLowerCase();
+
     return currentUser;
 }
 
