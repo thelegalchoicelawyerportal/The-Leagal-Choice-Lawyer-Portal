@@ -368,15 +368,14 @@
             }
 
 
-            if (
-                !profile ||
-                String(profile.role).toLowerCase() !== "admin"
-            ) {
+            const role = String(profile?.role || "").toLowerCase();
+
+            if (!profile || !["admin", "lawyer", "client"].includes(role)) {
 
                 await supabaseClient.auth.signOut();
 
                 showMessage(
-                    "Access denied. This account is not an administrator."
+                    "Access denied. Your account role is not configured. Please contact the portal administrator."
                 );
 
                 return;
@@ -408,7 +407,7 @@
             --------------------------------------------- */
 
             showMessage(
-                "Login successful. Opening Admin Dashboard...",
+                "Login successful. Opening your workspace...",
                 "success"
             );
 
@@ -416,7 +415,7 @@
             setTimeout(function () {
 
                 window.location.href =
-                    "dashboard.html";
+                    role === "admin" ? "dashboard.html" : "my-workspace.html";
 
             }, 700);
 
@@ -510,7 +509,7 @@
                         email,
                         {
                             redirectTo:
-                                "https://haroonibnrasheedonlinequranacadmey.github.io/The-Legal-Choice-Lawyer-Portal/reset-password.html"
+                                "https://thelegalchoicelawyerportal.github.io/The-Leagal-Choice-Lawyer-Portal/reset-password.html"
                         }
                     );
 
