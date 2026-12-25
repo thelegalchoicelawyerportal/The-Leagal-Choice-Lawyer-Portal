@@ -40,12 +40,6 @@ body:has(#welcomeMascot.is-running)::before{content:"";position:fixed;inset:0;z-
 #welcomeMascot .runner-leg-a{transform-origin:103px 169px;animation:runnerLegA .34s ease-in-out infinite alternate}
 #welcomeMascot .runner-leg-b{transform-origin:119px 169px;animation:runnerLegB .34s ease-in-out infinite alternate}
 #welcomeMascot .light-streak{animation:lightPulse 1.8s ease-in-out infinite alternate}
-#welcomeMascot .welcome-bubble{position:absolute;left:138px;top:-18px;min-width:230px;padding:13px 16px;background:#fff;color:#17334a;border:1px solid #d7e2ec;border-radius:17px 17px 17px 4px;box-shadow:0 12px 32px #10283d24;font-size:14px;line-height:1.45;opacity:0;transform:translateY(8px) scale(.96);pointer-events:none;transition:opacity .2s,transform .2s}
-#welcomeMascot .welcome-bubble strong{display:block;font-size:16px;color:#17334a;margin-bottom:2px}
-#welcomeMascot .welcome-bubble span{color:#718096;font-size:12px}
-#welcomeMascot.bubble-visible .welcome-bubble{opacity:1;transform:translateY(0) scale(1)}
-#welcomeMascot.is-docked .welcome-bubble{left:auto;right:100px;top:auto;bottom:8px;min-width:205px;border-radius:17px 17px 4px 17px}
-#welcomeMascot .mascot-close,#welcomeMascot .mascot-voice{position:absolute;top:-5px;width:25px;height:25px;padding:0;border-radius:50%;background:#17334a;color:#fff;font-size:14px;line-height:25px;box-shadow:0 3px 9px #0002}#welcomeMascot .mascot-close{right:-4px;font-size:17px}#welcomeMascot .mascot-voice{right:25px}
 #welcomeMascot .mascot-hint{position:absolute;right:-4px;bottom:-3px;width:24px;height:24px;border:2px solid white;border-radius:50%;background:#17334a;color:white;display:grid;place-items:center;font-size:12px}
 @keyframes mascotArrival{0%{transform:translateX(-270px) scale(.72);opacity:0}8%{opacity:1}20%{transform:translateX(5vw) scale(.9)}40%{transform:translateX(calc(50vw - 110px)) scale(2.15)}48%,70%{transform:translateX(calc(50vw - 110px)) scale(2.15)}84%{transform:translateX(calc(76vw - 110px)) translateY(5vh) scale(.95)}100%{transform:translateX(calc(100vw - 245px)) translateY(13vh) scale(.5);opacity:1}}
 @keyframes welcomeAtmosphere{0%,12%{opacity:0}28%,70%{opacity:1}100%{opacity:0}}
@@ -55,7 +49,6 @@ body:has(#welcomeMascot.is-running)::before{content:"";position:fixed;inset:0;z-
 @keyframes runnerLegA{from{transform:rotate(-32deg)}to{transform:rotate(35deg)}}
 @keyframes runnerLegB{from{transform:rotate(35deg)}to{transform:rotate(-32deg)}}
 @keyframes lightPulse{from{opacity:.38;transform:translateX(0)}to{opacity:.9;transform:translateX(5px)}}
-@media(max-width:600px){#welcomeMascot{width:150px;bottom:20vh}#welcomeMascot.is-running{animation-name:mascotArrivalMobile}#welcomeMascot.is-docked{width:88px;right:14px;bottom:16px}#welcomeMascot .welcome-bubble{left:110px;min-width:190px}#welcomeMascot.is-docked .welcome-bubble{right:78px;min-width:185px}}
 @keyframes mascotArrivalMobile{0%{transform:translateX(-190px) scale(.7);opacity:0}8%{opacity:1}20%{transform:translateX(4vw) scale(.85)}40%{transform:translateX(calc(50vw - 75px)) scale(1.72)}48%,70%{transform:translateX(calc(50vw - 75px)) scale(1.72)}84%{transform:translateX(calc(76vw - 75px)) translateY(5vh) scale(.8)}100%{transform:translateX(calc(100vw - 170px)) translateY(13vh) scale(.48);opacity:1}}
 @media(prefers-reduced-motion:reduce){#welcomeMascot.is-running{animation-duration:.01ms}#welcomeMascot .runner-body,#welcomeMascot .runner-arm-a,#welcomeMascot .runner-arm-b,#welcomeMascot .runner-leg-a,#welcomeMascot .runner-leg-b,#welcomeMascot .light-streak{animation:none}}
 
@@ -91,8 +84,6 @@ body:has(#welcomeMascot.is-running)::before{content:"";position:fixed;inset:0;z-
   84%{transform:translateX(calc(76vw - 110px)) translateY(5vh) scale(.95)}
   100%{transform:translateX(calc(100vw - 187px)) translateY(13vh) scale(.5);opacity:1}
 }
-#welcomeMascot .mascot-voice{display:grid;place-items:center}
-#welcomeMascot .mascot-voice svg{width:15px;height:15px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #welcomeMascot .mascot-hint{width:9px;height:9px;right:2px;bottom:2px;border:2px solid #fff;background:#d7ad5b;box-shadow:0 0 0 3px #17334a55}
 @media(max-width:600px){
  #welcomeMascot.is-running{animation-name:mascotArrivalMobileRefined}
@@ -108,6 +99,7 @@ body:has(#welcomeMascot.is-running)::before{content:"";position:fixed;inset:0;z-
 @media(prefers-reduced-motion:reduce){
  #welcomeMascot.limbs-running .runner-body,#welcomeMascot.limbs-running .runner-arm-a,#welcomeMascot.limbs-running .runner-arm-b,#welcomeMascot.limbs-running .runner-leg-a,#welcomeMascot.limbs-running .runner-leg-b{animation:none}
 }
+#welcomeMascot .mascot-close{position:absolute;top:-5px;right:-4px;width:25px;height:25px;padding:0;border-radius:50%;background:#17334a;color:#fff;font-size:17px;line-height:25px;box-shadow:0 3px 9px #0002}
 </style>
 </head>
 <body>
@@ -159,8 +151,8 @@ body:has(#welcomeMascot.is-running)::before{content:"";position:fixed;inset:0;z-
 </script>
 
 <div id="welcomeMascot" aria-label="Welcome mascot" title="Drag me anywhere">
- <div class="welcome-bubble" id="mascotBubble"><strong>Welcome Back</strong><span>Wishing you a productive day at The Legal Choice.</span></div>
- <button class="mascot-voice" id="mascotVoice" type="button" aria-label="Play welcome voice" title="Play voice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11"/></svg></button><button class="mascot-close" id="mascotClose" type="button" aria-label="Hide welcome mascot">×</button>
+ </div>
+ <button class="mascot-close" id="mascotClose" type="button" aria-label="Hide welcome mascot">×</button>
  <svg viewBox="0 0 230 240" role="img" aria-label="Professional friendly human character running with soft blue and gold side lights">
   <defs>
    <linearGradient id="runnerNavy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#315b7b"/><stop offset="1" stop-color="#10283d"/></linearGradient>
@@ -218,71 +210,18 @@ body:has(#welcomeMascot.is-running)::before{content:"";position:fixed;inset:0;z-
 (function(){
  const mascot=document.getElementById('welcomeMascot');
  if(!mascot)return;
- const bubble=document.getElementById('mascotBubble');
  const close=document.getElementById('mascotClose');
- const voiceButton=document.getElementById('mascotVoice');
  const key='tlcWelcomeMascotPosition';
- let voiceUsed=false;
- function speakWelcome(){
-  // Speech is generated live by the browser's built-in speech engine.
-  // No downloaded recording, external audio file, or audio URL is used.
-  if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){
-   bubble.querySelector('span').textContent='This browser does not support spoken messages. Please try the speaker in a modern browser.';
-   mascot.classList.add('bubble-visible');return;
-  }
-  const engine=window.speechSynthesis;
-  engine.cancel();
-  const speech=new SpeechSynthesisUtterance('Welcome back to The Legal Choice. Wishing you a wonderful day.');
-  speech.lang='en-US';
-  speech.rate=0.91;
-  speech.pitch=1.32;
-  speech.volume=1;
-  speech.onstart=()=>mascot.classList.add('bubble-visible');
-  speech.onerror=(event)=>{
-   if(event.error==='not-allowed'||event.error==='audio-busy'){
-    bubble.querySelector('span').textContent='Tap the speaker button to hear your welcome message.';
-    mascot.classList.add('bubble-visible');
-   }
-  };
-  const selectVoiceAndSpeak=()=>{
-   const voices=engine.getVoices();
-   const english=voices.filter(v=>/^en(-|_)/i.test(v.lang));
-   const friendly=english.find(v=>/samantha|ava|jenny|aria|zira|susan|karen|google us english/i.test(v.name));
-   const american=english.find(v=>/^en-US/i.test(v.lang));
-   const chosen=friendly||american||english[0];
-   if(chosen)speech.voice=chosen;
-   engine.speak(speech);
-  };
-  // Some browsers load their available system voices asynchronously.
-  const available=engine.getVoices();
-  if(available.length){
-   selectVoiceAndSpeak();
-  }else{
-   let started=false;
-   const startOnce=()=>{
-    if(started)return;
-    started=true;
-    engine.removeEventListener?.('voiceschanged',startOnce);
-    clearTimeout(voiceFallback);
-    selectVoiceAndSpeak();
-   };
-   const voiceFallback=setTimeout(startOnce,900);
-   engine.addEventListener?.('voiceschanged',startOnce,{once:true});
-  }
- }
- voiceButton.addEventListener('click',e=>{e.stopPropagation();speakWelcome();});
- let drag=null, hideTimer, savedPosition=null;
+ let drag=null, savedPosition=null;
  function dock(){
   mascot.classList.remove('is-running','limbs-running');
-  mascot.classList.add('is-docked','bubble-visible');
   if(savedPosition){
    const x=Math.max(0,Math.min(innerWidth-mascot.offsetWidth,savedPosition.x));
    const y=Math.max(0,Math.min(innerHeight-mascot.offsetHeight,savedPosition.y));
    mascot.style.left=x+'px';mascot.style.top=y+'px';
    mascot.style.right='auto';mascot.style.bottom='auto';
   }
-  clearTimeout(hideTimer);
-  hideTimer=setTimeout(()=>mascot.classList.remove('bubble-visible'),4800);
+
  }
  function restore(){
   // Remember the user's preferred dock position, but never skip the arrival animation.
@@ -313,7 +252,6 @@ body:has(#welcomeMascot.is-running)::before{content:"";position:fixed;inset:0;z-
  });
  mascot.addEventListener('click',e=>{
   if(e.target.closest('button'))return;
-  if(mascot.classList.contains('is-docked'))mascot.classList.toggle('bubble-visible');
  });
  close.addEventListener('click',e=>{e.stopPropagation();mascot.style.display='none';});
  restore();
@@ -328,7 +266,6 @@ body:has(#welcomeMascot.is-running)::before{content:"";position:fixed;inset:0;z-
   setTimeout(dock,7900);
  }
  // Start the coded welcome speech during the center reveal. Browsers may require a user tap.
- setTimeout(()=>{if(!voiceUsed){voiceUsed=true;mascot.classList.add('bubble-visible');speakWelcome();}},3150);
  window.addEventListener('resize',()=>{
   if(!mascot.classList.contains('is-docked'))return;
   const r=mascot.getBoundingClientRect();
