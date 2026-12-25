@@ -58,6 +58,56 @@ body:has(#welcomeMascot.is-running)::before{content:"";position:fixed;inset:0;z-
 @media(max-width:600px){#welcomeMascot{width:150px;bottom:20vh}#welcomeMascot.is-running{animation-name:mascotArrivalMobile}#welcomeMascot.is-docked{width:88px;right:14px;bottom:16px}#welcomeMascot .welcome-bubble{left:110px;min-width:190px}#welcomeMascot.is-docked .welcome-bubble{right:78px;min-width:185px}}
 @keyframes mascotArrivalMobile{0%{transform:translateX(-190px) scale(.7);opacity:0}8%{opacity:1}20%{transform:translateX(4vw) scale(.85)}40%{transform:translateX(calc(50vw - 75px)) scale(1.72)}48%,70%{transform:translateX(calc(50vw - 75px)) scale(1.72)}84%{transform:translateX(calc(76vw - 75px)) translateY(5vh) scale(.8)}100%{transform:translateX(calc(100vw - 170px)) translateY(13vh) scale(.48);opacity:1}}
 @media(prefers-reduced-motion:reduce){#welcomeMascot.is-running{animation-duration:.01ms}#welcomeMascot .runner-body,#welcomeMascot .runner-arm-a,#welcomeMascot .runner-arm-b,#welcomeMascot .runner-leg-a,#welcomeMascot .runner-leg-b,#welcomeMascot .light-streak{animation:none}}
+
+<style id="mascot-visible-run-cycle">
+/* Make the character visibly run instead of appearing to glide across the screen. */
+#welcomeMascot .runner-body,
+#welcomeMascot .runner-arm-a,
+#welcomeMascot .runner-arm-b,
+#welcomeMascot .runner-leg-a,
+#welcomeMascot .runner-leg-b{transform-box:view-box;animation:none}
+#welcomeMascot .runner-body{transform-origin:48.2% 57.1%}
+#welcomeMascot .runner-arm-a{transform-origin:38.3% 46.7%}
+#welcomeMascot .runner-arm-b{transform-origin:59.5% 46.7%}
+#welcomeMascot .runner-leg-a{transform-origin:44.8% 70.4%}
+#welcomeMascot .runner-leg-b{transform-origin:51.7% 70.4%}
+#welcomeMascot.limbs-running .runner-body{animation:clearRunBounce .22s ease-in-out infinite alternate}
+#welcomeMascot.limbs-running .runner-arm-a{animation:clearArmA .24s ease-in-out infinite}
+#welcomeMascot.limbs-running .runner-arm-b{animation:clearArmB .24s ease-in-out infinite}
+#welcomeMascot.limbs-running .runner-leg-a{animation:clearLegA .24s ease-in-out infinite}
+#welcomeMascot.limbs-running .runner-leg-b{animation:clearLegB .24s ease-in-out infinite}
+#welcomeMascot.limbs-running .light-streak{animation:lightPulse .24s ease-in-out infinite alternate}
+@keyframes clearRunBounce{from{transform:translateY(-2px) rotate(-2deg)}to{transform:translateY(5px) rotate(2deg)}}
+@keyframes clearArmA{0%,100%{transform:rotate(-42deg)}50%{transform:rotate(42deg)}}
+@keyframes clearArmB{0%,100%{transform:rotate(42deg)}50%{transform:rotate(-42deg)}}
+@keyframes clearLegA{0%,100%{transform:rotate(-48deg)}50%{transform:rotate(48deg)}}
+@keyframes clearLegB{0%,100%{transform:rotate(48deg)}50%{transform:rotate(-48deg)}}
+#welcomeMascot.is-running{animation-name:mascotArrivalRefined}
+@keyframes mascotArrivalRefined{
+  0%{transform:translateX(-270px) scale(.72);opacity:0}
+  8%{opacity:1}
+  20%{transform:translateX(5vw) scale(.9)}
+  40%,70%{transform:translateX(calc(50vw - 110px)) scale(2.15)}
+  84%{transform:translateX(calc(76vw - 110px)) translateY(5vh) scale(.95)}
+  100%{transform:translateX(calc(100vw - 187px)) translateY(13vh) scale(.5);opacity:1}
+}
+#welcomeMascot .mascot-voice{display:grid;place-items:center}
+#welcomeMascot .mascot-voice svg{width:15px;height:15px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#welcomeMascot .mascot-hint{width:9px;height:9px;right:2px;bottom:2px;border:2px solid #fff;background:#d7ad5b;box-shadow:0 0 0 3px #17334a55}
+@media(max-width:600px){
+ #welcomeMascot.is-running{animation-name:mascotArrivalMobileRefined}
+ @keyframes mascotArrivalMobileRefined{
+  0%{transform:translateX(-190px) scale(.7);opacity:0}
+  8%{opacity:1}
+  20%{transform:translateX(4vw) scale(.85)}
+  40%,70%{transform:translateX(calc(50vw - 75px)) scale(1.72)}
+  84%{transform:translateX(calc(76vw - 75px)) translateY(5vh) scale(.8)}
+  100%{transform:translateX(calc(100vw - 125px)) translateY(13vh) scale(.48);opacity:1}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #welcomeMascot.limbs-running .runner-body,#welcomeMascot.limbs-running .runner-arm-a,#welcomeMascot.limbs-running .runner-arm-b,#welcomeMascot.limbs-running .runner-leg-a,#welcomeMascot.limbs-running .runner-leg-b{animation:none}
+}
 </style>
 </head>
 <body>
@@ -109,8 +159,8 @@ body:has(#welcomeMascot.is-running)::before{content:"";position:fixed;inset:0;z-
 </script>
 
 <div id="welcomeMascot" aria-label="Welcome mascot" title="Drag me anywhere">
- <div class="welcome-bubble" id="mascotBubble"><strong>Hello! Welcome Back 👋</strong><span>Wishing you a productive day at The Legal Choice.</span></div>
- <button class="mascot-voice" id="mascotVoice" type="button" aria-label="Play welcome voice" title="Play voice">🔊</button><button class="mascot-close" id="mascotClose" type="button" aria-label="Hide welcome mascot">×</button>
+ <div class="welcome-bubble" id="mascotBubble"><strong>Welcome Back</strong><span>Wishing you a productive day at The Legal Choice.</span></div>
+ <button class="mascot-voice" id="mascotVoice" type="button" aria-label="Play welcome voice" title="Play voice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11"/></svg></button><button class="mascot-close" id="mascotClose" type="button" aria-label="Hide welcome mascot">×</button>
  <svg viewBox="0 0 230 240" role="img" aria-label="Professional friendly human character running with soft blue and gold side lights">
   <defs>
    <linearGradient id="runnerNavy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#315b7b"/><stop offset="1" stop-color="#10283d"/></linearGradient>
@@ -162,7 +212,7 @@ body:has(#welcomeMascot.is-running)::before{content:"";position:fixed;inset:0;z-
   </g>
   <path d="M30 56l-8-8M195 53l8-8M30 166l-9 6M198 163l10 6" stroke="#d6b56f" stroke-width="3" stroke-linecap="round" opacity=".8"/>
  </svg>
- <span class="mascot-hint" aria-hidden="true">✦</span>
+ <span class="mascot-hint" aria-hidden="true"></span>
 </div>
 <script>
 (function(){
@@ -182,7 +232,7 @@ body:has(#welcomeMascot.is-running)::before{content:"";position:fixed;inset:0;z-
   }
   const engine=window.speechSynthesis;
   engine.cancel();
-  const speech=new SpeechSynthesisUtterance('Hello! Welcome back to The Legal Choice. Have a wonderful day!');
+  const speech=new SpeechSynthesisUtterance('Welcome back to The Legal Choice. Wishing you a wonderful day.');
   speech.lang='en-US';
   speech.rate=0.91;
   speech.pitch=1.32;
@@ -223,7 +273,7 @@ body:has(#welcomeMascot.is-running)::before{content:"";position:fixed;inset:0;z-
  voiceButton.addEventListener('click',e=>{e.stopPropagation();speakWelcome();});
  let drag=null, hideTimer;
  function dock(){
-  mascot.classList.remove('is-running');
+  mascot.classList.remove('is-running','limbs-running');
   mascot.classList.add('is-docked','bubble-visible');
   clearTimeout(hideTimer);
   hideTimer=setTimeout(()=>mascot.classList.remove('bubble-visible'),4800);
@@ -266,7 +316,13 @@ body:has(#welcomeMascot.is-running)::before{content:"";position:fixed;inset:0;z-
  close.addEventListener('click',e=>{e.stopPropagation();mascot.style.display='none';});
  restore();
  if(!mascot.classList.contains('is-docked')){
-  requestAnimationFrame(()=>mascot.classList.add('is-running'));
+  requestAnimationFrame(()=>{
+   mascot.classList.add('is-running','limbs-running');
+   // Stop the running cycle while the mascot pauses in the middle to greet.
+   setTimeout(()=>mascot.classList.remove('limbs-running'),3150);
+   // Start the running cycle again as the mascot heads to its corner.
+   setTimeout(()=>mascot.classList.add('limbs-running'),5450);
+  });
   setTimeout(dock,7900);
  }
  // Start the coded welcome speech during the center reveal. Browsers may require a user tap.
