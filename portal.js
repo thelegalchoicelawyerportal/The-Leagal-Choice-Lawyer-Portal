@@ -1,5 +1,5 @@
-const SUPABASE_URL = "https://ibzxisfangonytpknthu.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_S0YKbX1MIaBB9HxL5KoEAw_X0mymq8q";
+const SUPABASE_URL = "https://pwxrrogvzjlofiidafvy.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_VOXQBJvy0qXvVjgQ5RlGWQ_xQ8GS58W";
 
 const supabaseClient = window.supabase.createClient(
 SUPABASE_URL,
@@ -22,7 +22,7 @@ const { data, error } = await supabaseClient.auth.getSession();
 
     const { data: profile, error: profileError } =
         await supabaseClient
-            .from("Profile")
+            .from("profiles")
             .select("id, email, role, full_name")
             .eq("id", user.id)
             .maybeSingle();
