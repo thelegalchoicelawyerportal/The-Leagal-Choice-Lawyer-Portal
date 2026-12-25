@@ -271,22 +271,24 @@ body:has(#welcomeMascot.is-running)::before{content:"";position:fixed;inset:0;z-
   }
  }
  voiceButton.addEventListener('click',e=>{e.stopPropagation();speakWelcome();});
- let drag=null, hideTimer;
+ let drag=null, hideTimer, savedPosition=null;
  function dock(){
   mascot.classList.remove('is-running','limbs-running');
   mascot.classList.add('is-docked','bubble-visible');
+  if(savedPosition){
+   const x=Math.max(0,Math.min(innerWidth-mascot.offsetWidth,savedPosition.x));
+   const y=Math.max(0,Math.min(innerHeight-mascot.offsetHeight,savedPosition.y));
+   mascot.style.left=x+'px';mascot.style.top=y+'px';
+   mascot.style.right='auto';mascot.style.bottom='auto';
+  }
   clearTimeout(hideTimer);
   hideTimer=setTimeout(()=>mascot.classList.remove('bubble-visible'),4800);
  }
  function restore(){
+  // Remember the user's preferred dock position, but never skip the arrival animation.
   try{
    const p=JSON.parse(localStorage.getItem(key)||'null');
-   if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y)){
-    mascot.classList.add('is-docked');
-    mascot.style.left=Math.max(0,Math.min(innerWidth-95,p.x))+'px';
-    mascot.style.top=Math.max(0,Math.min(innerHeight-100,p.y))+'px';
-    mascot.style.right='auto';mascot.style.bottom='auto';
-   }
+   if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y))savedPosition={x:p.x,y:p.y};
   }catch(e){}
  }
  mascot.addEventListener('pointerdown',e=>{
