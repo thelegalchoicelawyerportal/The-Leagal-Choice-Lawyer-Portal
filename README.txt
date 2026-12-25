@@ -20,4 +20,4 @@ The website now includes a responsive Lawyer Portal front-end matching the reque
 - settings.html
 - client-home.html
 - portal.css / portal.js
-The portal is a static demo. Login/Register buttons use browser localStorage to demonstrate navigation; a real database/authentication system is required for production security.
+The portal is connected to the active Supabase project for authentication, role-based access, database records, private document storage, CMS, HR, lead management and firm operations. GitHub Actions validates inline JavaScript syntax and local references; this is not a substitute for browser-based end-to-end testing.
