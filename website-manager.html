@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website Manager | The Legal Choice</title>
+<style>
+:root{--navy:#10283d;--gold:#c9a34a;--ink:#182b40;--muted:#718096;--line:#e4eaf0}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:var(--ink);font-family:Inter,system-ui,Segoe UI,sans-serif}
+header{background:var(--navy);color:#fff;padding:14px clamp(14px,3vw,34px);display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:10}
+header a{color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:9px;padding:9px 12px;font-weight:700}header strong{font-size:16px}
+main{max-width:1400px;margin:auto;padding:24px clamp(14px,3vw,34px) 50px}
+.hero{background:linear-gradient(115deg,#132f49,#285572);color:white;border-radius:18px;padding:24px;margin-bottom:20px}.hero h1{margin:0 0 6px}.hero p{margin:0;color:#d8e5ef}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button,.btn{border:0;background:#e8edf3;color:#183149;border-radius:9px;padding:11px 15px;font-weight:700;cursor:pointer}.tabs button.active,.btn.primary{background:var(--navy);color:white}.btn.gold{background:var(--gold);color:#152238}.btn.danger{background:#9d3030;color:#fff}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 5px 20px #132b4008}.layout{display:grid;grid-template-columns:minmax(300px,.85fr) minmax(380px,1.3fr);gap:16px}
+.field{display:grid;gap:6px;margin:11px 0}.field label{font-size:12px;font-weight:800;color:#42566b}.field input,.field select,.field textarea{width:100%;border:1px solid #dce3eb;border-radius:9px;padding:11px;font:inherit;color:var(--ink);background:#fff}.field textarea{min-height:115px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.list{display:grid;gap:9px;max-height:760px;overflow:auto}.item{border:1px solid var(--line);border-radius:11px;padding:12px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.item strong{display:block}.item small{color:var(--muted)}.item-actions{display:flex;gap:6px;flex-wrap:wrap}.item-actions button{border:0;border-radius:7px;padding:7px 9px;cursor:pointer;font-weight:700}.muted{color:var(--muted);font-size:13px}.notice{padding:12px;border-radius:9px;background:#eef3f8;margin:12px 0}.hidden{display:none!important}.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#settingsPanel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}#settingsPanel .wide{grid-column:1/-1}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.list{max-height:420px}}@media(max-width:560px){.row,#settingsPanel{grid-template-columns:1fr}#settingsPanel .wide{grid-column:auto}header strong{font-size:14px}}
+</style>
+</head>
+<body>
+<header><a href="dashboard.html">← Back to Apps</a><strong>Website Manager · The Legal Choice</strong><a href="index.html" target="_blank" rel="noopener">View Website ↗</a></header>
+<main>
+<section class="hero"><h1>Public Website CMS</h1><p>Manage pages, legal services, lawyer profiles, articles, FAQs and public contact details from one place.</p></section>
+<div id="notice" class="notice">Checking secure administrator access…</div>
+<div id="workspace" class="hidden">
+<div class="tabs"><button class="active" data-tab="content">Content Manager</button><button data-tab="settings">Website Settings</button></div>
+<section id="contentTab">
+<div class="layout">
+<div class="panel">
+<h2 id="formHeading">Add Website Content</h2><p class="muted">Create content as a draft, preview it, then publish when ready.</p>
+<form id="contentForm">
+<input type="hidden" id="contentId">
+<div class="row">
+<div class="field"><label for="contentType">Content type</label><select id="contentType"><option value="page">Page</option><option value="service">Service</option><option value="lawyer">Lawyer</option><option value="article">Article</option><option value="faq">FAQ</option><option value="testimonial">Testimonial</option></select></div>
+<div class="field"><label for="contentStatus">Status</label><select id="contentStatus"><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></div>
+</div>
+<div class="field"><label for="contentTitle">Title *</label><input id="contentTitle" required maxlength="180"></div>
+<div class="field"><label for="contentSlug">URL slug *</label><input id="contentSlug" required maxlength="180" placeholder="example-page"></div>
+<div class="field"><label for="contentSummary">Short description</label><textarea id="contentSummary" rows="2"></textarea></div>
+<div class="field"><label for="contentBody">Full content</label><textarea id="contentBody" rows="6"></textarea></div>
+<div class="field"><label for="contentImage">Image URL</label><input id="contentImage" type="url" placeholder="https://..."></div>
+<div class="row">
+<div class="field"><label for="contentOrder">Display order</label><input id="contentOrder" type="number" value="0"></div>
+<div class="field"><label for="seoTitle">SEO title</label><input id="seoTitle"></div>
+</div>
+<div class="field"><label for="seoDescription">SEO description</label><textarea id="seoDescription" rows="2"></textarea></div>
+<div class="form-actions"><button class="btn primary" type="submit" id="saveContent">Save Content</button><button class="btn" type="button" id="resetContent">Clear Form</button></div>
+</form>
+</div>
+<div class="panel"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><h2 style="margin:0">Saved Content</h2><p class="muted">Edit, publish, archive or delete website content.</p></div><button class="btn" id="refreshContent" type="button">↻ Refresh</button></div>
+<div class="field"><label for="filterType">Filter by type</label><select id="filterType"><option value="">All content</option><option value="page">Pages</option><option value="service">Services</option><option value="lawyer">Lawyers</option><option value="article">Articles</option><option value="faq">FAQs</option><option value="testimonial">Testimonials</option></select></div>
+<div id="contentList" class="list"><p class="muted">Loading content…</p></div></div>
+</div>
+</section>
+<section id="settingsTab" class="hidden">
+<div class="panel"><h2>Public Website Details</h2><p class="muted">These settings are saved separately and are intended for public-facing contact and branding details.</p>
+<form id="settingsForm">
+<div id="settingsPanel">
+<div class="field"><label for="siteName">Website / Firm name</label><input id="siteName" value="The Legal Choice"></div>
+<div class="field"><label for="tagline">Tagline</label><input id="tagline" value="JUSTICE · TRUST · SUPPORT"></div>
+<div class="field"><label for="headline">Home page headline</label><input id="headline" placeholder="Your Legal Matters. Our Priority."></div>
+<div class="field"><label for="intro">Home page introduction</label><input id="intro"></div>
+<div class="field"><label for="phone">Phone number</label><input id="phone" placeholder="+92..."></div>
+<div class="field"><label for="whatsapp">WhatsApp number (international digits)</label><input id="whatsapp" placeholder="923..."></div>
+<div class="field"><label for="email">Public email</label><input id="email" type="email"></div>
+<div class="field"><label for="address">Office address</label><input id="address"></div>
+<div class="field"><label for="hours">Office hours</label><input id="hours"></div>
+<div class="field"><label for="logoUrl">Logo image URL</label><input id="logoUrl" type="url"></div>
+<div class="field wide"><label for="footerText">Footer / short firm description</label><textarea id="footerText"></textarea></div>
+</div>
+<div class="form-actions"><button class="btn gold" type="submit">Save Website Settings</button></div>
+</form></div>
+</section>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SB_URL="https://pwxrrogvzjlofiidafvy.supabase.co";
+const SB_KEY="sb_publishable_VOXQBJvy0qXvVjgQ5RlGWQ_xQ8GS58W";
+const sb=window.supabase.createClient(SB_URL,SB_KEY);
+let currentUser=null, contentRows=[];
+const $=id=>document.getElementById(id);
+function notice(message,error=false){$("notice").textContent=message;$("notice").style.background=error?"#fff0ef":"#eef3f8";$("notice").style.color=error?"#922":"#334";}
+function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function slugify(v){return v.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
+$("contentTitle").addEventListener("input",()=>{if(!$("contentId").value&&!$("contentSlug").dataset.touched)$("contentSlug").value=slugify($("contentTitle").value);});
+$("contentSlug").addEventListener("input",()=>{$("contentSlug").dataset.touched="1";});
+function resetContent(){$("contentForm").reset();$("contentId").value="";$("contentOrder").value="0";$("contentSlug").dataset.touched="";$("formHeading").textContent="Add Website Content";$("saveContent").textContent="Save Content";}
+$("resetContent").onclick=resetContent;
+document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b===btn));$("contentTab").classList.toggle("hidden",btn.dataset.tab!=="content");$("settingsTab").classList.toggle("hidden",btn.dataset.tab!=="settings");}));
+async function loadContent(){const {data,error}=await sb.from("website_content").select("*").order("content_type").order("sort_order").order("updated_at",{ascending:false});if(error){$("contentList").textContent=error.message;return;}contentRows=data||[];renderContent();}
+function renderContent(){const filter=$("filterType").value;const rows=contentRows.filter(x=>!filter||x.content_type===filter);$("contentList").innerHTML=rows.length?rows.map(x=>'<div class="item"><div><strong>'+esc(x.title)+'</strong><small>'+esc(x.content_type)+' · '+esc(x.status)+' · /'+esc(x.slug)+'</small></div><div class="item-actions"><button data-edit="'+x.id+'">Edit</button><button data-toggle="'+x.id+'">'+(x.status==="published"?"Unpublish":"Publish")+'</button><button data-delete="'+x.id+'" style="background:#fae8e7;color:#922">Delete</button></div></div>').join(""):'<p class="muted">No content found. Add the first item using the form.</p>';}
+$("contentList").addEventListener("click",async e=>{const edit=e.target.dataset.edit,toggle=e.target.dataset.toggle,del=e.target.dataset.delete;if(edit){const x=contentRows.find(r=>r.id===edit);if(!x)return;$("contentId").value=x.id;$("contentType").value=x.content_type;$("contentStatus").value=x.status;$("contentTitle").value=x.title;$("contentSlug").value=x.slug;$("contentSlug").dataset.touched="1";$("contentSummary").value=x.summary||"";$("contentBody").value=x.body||"";$("contentImage").value=x.image_url||"";$("contentOrder").value=x.sort_order||0;$("seoTitle").value=x.seo_title||"";$("seoDescription").value=x.seo_description||"";$("formHeading").textContent="Edit Website Content";$("saveContent").textContent="Update Content";window.scrollTo({top:0,behavior:"smooth"});return;}if(toggle){const x=contentRows.find(r=>r.id===toggle);const status=x.status==="published"?"draft":"published";const {error}=await sb.from("website_content").update({status,published_at:status==="published"?new Date().toISOString():null,updated_at:new Date().toISOString()}).eq("id",toggle);if(error)notice(error.message,true);else{notice("Content status updated.");loadContent();}return;}if(del&&confirm("Permanently delete this content item?")){const {error}=await sb.from("website_content").delete().eq("id",del);if(error)notice(error.message,true);else{notice("Content deleted.");loadContent();}}});
+$("contentForm").addEventListener("submit",async e=>{e.preventDefault();const id=$("contentId").value;const payload={content_type:$("contentType").value,status:$("contentStatus").value,title:$("contentTitle").value.trim(),slug:slugify($("contentSlug").value),summary:$("contentSummary").value.trim()||null,body:$("contentBody").value.trim()||null,image_url:$("contentImage").value.trim()||null,sort_order:Number($("contentOrder").value)||0,seo_title:$("seoTitle").value.trim()||null,seo_description:$("seoDescription").value.trim()||null,updated_at:new Date().toISOString()};if(!payload.title||!payload.slug){notice("Title and URL slug are required.",true);return;}if(payload.status==="published")payload.published_at=new Date().toISOString();if(!id){payload.created_by=currentUser.id;const {error}=await sb.from("website_content").insert(payload);if(error){notice(error.message,true);return;}}else{const {error}=await sb.from("website_content").update(payload).eq("id",id);if(error){notice(error.message,true);return;}}notice("Website content saved.");resetContent();await loadContent();});
+$("filterType").onchange=renderContent;$("refreshContent").onclick=loadContent;
+async function loadSettings(){const {data,error}=await sb.from("website_settings").select("setting_value").eq("setting_key","public_profile").maybeSingle();if(error){notice(error.message,true);return;}const v=data?.setting_value||{};for(const [id,key] of Object.entries({siteName:"site_name",tagline:"tagline",headline:"headline",intro:"intro",phone:"phone",whatsapp:"whatsapp",email:"email",address:"address",hours:"hours",logoUrl:"logo_url",footerText:"footer_text"}))$(id).value=v[key]||$(id).value||"";}
+$("settingsForm").addEventListener("submit",async e=>{e.preventDefault();const setting_value={site_name:$("siteName").value.trim(),tagline:$("tagline").value.trim(),headline:$("headline").value.trim(),intro:$("intro").value.trim(),phone:$("phone").value.trim(),whatsapp:$("whatsapp").value.trim(),email:$("email").value.trim(),address:$("address").value.trim(),hours:$("hours").value.trim(),logo_url:$("logoUrl").value.trim(),footer_text:$("footerText").value.trim()};const {error}=await sb.from("website_settings").upsert({setting_key:"public_profile",setting_value,updated_by:currentUser.id,updated_at:new Date().toISOString()});if(error)notice(error.message,true);else notice("Public website settings saved.");});
+(async()=>{const {data:{session},error}=await sb.auth.getSession();if(error||!session){location.href="portal-login.html";return;}const {data:profile,error:pe}=await sb.from("profiles").select("role").eq("id",session.user.id).maybeSingle();if(pe||profile?.role!=="admin"){await sb.auth.signOut();location.href="portal-login.html";return;}currentUser=session.user;$("notice").classList.add("hidden");$("workspace").classList.remove("hidden");await Promise.all([loadContent(),loadSettings()]);})();
+</script>
+</body></html>
