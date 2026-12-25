@@ -337,12 +337,13 @@ Logout
  const {data:{session}}=await sb.auth.getSession(); if(!session)return;
  const safe=v=>String(v??"—").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
  const [cases,clients,appointments]=await Promise.all([
-  sb.from("cases").select("id,case_number,client_name,case_type,status,created_at").order("created_at",{ascending:false}).limit(5),
+  sb.from("cases").select("id,case_number,client_name,case_type,status,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(5),
   sb.from("clients").select("id",{count:"exact",head:true}),
   sb.from("appointments").select("id,client_name,appointment_type,appointment_date,status").gte("appointment_date",new Date().toISOString()).order("appointment_date",{ascending:true}).limit(5)
  ]);
- if(!cases.error){document.getElementById("dashCases").textContent=cases.data.length;document.getElementById("dashActive").textContent=cases.data.filter(x=>!["closed","completed"].includes(String(x.status||"").toLowerCase())).length;document.getElementById("recentCases").innerHTML=cases.data.map(x=>"<tr><td>"+safe(x.case_number||x.id.slice(0,8))+"</td><td>"+safe(x.client_name)+"</td><td>"+safe(x.case_type)+"</td><td>"+safe(x.status)+"</td><td>"+safe(new Date(x.created_at).toLocaleDateString())+"</td></tr>").join("")||'<tr><td colspan="5">No cases found.</td></tr>';}
+ if(!cases.error){document.getElementById("dashCases").textContent=cases.count??cases.data.length;document.getElementById("dashActive").textContent="—";document.getElementById("recentCases").innerHTML=cases.data.map(x=>"<tr><td>"+safe(x.case_number||x.id.slice(0,8))+"</td><td>"+safe(x.client_name)+"</td><td>"+safe(x.case_type)+"</td><td>"+safe(x.status)+"</td><td>"+safe(new Date(x.created_at).toLocaleDateString())+"</td></tr>").join("")||'<tr><td colspan="5">No cases found.</td></tr>';}
  if(!clients.error)document.getElementById("dashClients").textContent=clients.count??0;
+ const active=await sb.from("cases").select("id",{count:"exact",head:true}).not("status","in",'("closed","completed")'); if(!active.error)document.getElementById("dashActive").textContent=active.count??0;
  if(!appointments.error){document.getElementById("dashAppointments").textContent=appointments.data.length;document.getElementById("recentAppointments").innerHTML=appointments.data.map(x=>"<tr><td>"+safe(x.client_name)+"</td><td>"+safe(x.appointment_type)+"</td><td>"+safe(new Date(x.appointment_date).toLocaleString())+"</td><td>"+safe(x.status)+"</td></tr>").join("")||'<tr><td colspan="4">No upcoming appointments.</td></tr>';}
 })();
 </script>
